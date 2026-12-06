@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Brief for the frontend agent (F01 to F05) · PR #TBD
+- **By:** noam-lev (Claude Code)
+- **What:** Added a short brief to `docs/TASKS.md` with what to emphasize when building the app: a small slice first and an early deploy, data only through injected Ports, empty states, i18n and RTL, design tokens, GitHub Pages base path and workflow, CI, working rules.
+- **Added/changed:** `docs/TASKS.md`.
+- **Notes for the other side:** Read the "Brief for F01 to F05" section before starting. The GitHub Pages setting (Source: GitHub Actions) is noam's to change.
+
 ## 2026-12-06 · Design language and UI tokens · [PR #7](https://github.com/noam-lev/courty/pull/7)
 - **By:** Shoham717 (Claude Code)
 - **What:** courty's design language, chosen by shoham: palette "cinnamon and sage" in light and dark, Secular One headings with Varela Round body, very rounded shapes, Twemoji illustrations, home screen by time of day with swipeable cards, cooking mode as step cards. Cards are stacked decks that flip right to left.

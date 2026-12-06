@@ -39,6 +39,19 @@ Build against `@courty/core`: `createInMemoryRecipeRepository(sampleRecipes, sam
 | F06 | Guest mode, structured so sign-in can be added later: all user data goes through a `UserRepository`-style interface, tabs such as "My favorites" read local data when the user is a guest | M | Interface PR first (see rule 4); guest favorites are local only |
 | F07 | "How to import a recipe" screen (internal use): explains manual entry and URL import | S | Text only for now; wiring comes with B05 |
 
+### Brief for F01 to F05 (from noam, 2026-12-06)
+
+Read `CLAUDE.md`, this file, the newest `AGENT_LOG.md` entries and `frontend/ui-tokens/DESIGN.md` first. Goal: a live web app, built as small slices.
+
+1. **Small slice first, then deploy.** Expo app with react-native-web in `frontend/app`, then the home screen (three suggestions and "three new ones") and a recipe screen. Deploy early so there is a live URL. One topic per PR.
+2. **Data only through injected Ports.** Use `createInMemoryRecipeRepository(recipes, ingredients)` with the real content from `@courty/content`, and `suggestMeal` from `@courty/core`. Never import sample data into screens. Inject `createWebStorage`, `createWebScreenAwake`, `createNoopNotifier` from `@courty/adapters-web`; never call `localStorage`, `navigator.wakeLock` or `Notification` directly. Every call is async, so show a loading state.
+3. **Empty and optional data.** `recipe: null` (for example no elaborate breakfast yet) is an empty state, not an error. `step.title` is optional: show it only when present. Each line of `step.text` is a separate instruction.
+4. **Language.** No hardcoded text: everything through `frontend/i18n` in he and en, RTL with `start`/`end` (never `left`/`right`). Check every screen in both languages. Navigation and i18n libraries are still proposals (SPEC §3): choose one and agree with noam in the PR.
+5. **Design.** Every color, font, radius and spacing from `@courty/ui-tokens`. Load Secular One and Varela Round. Add an "About" screen with the Twemoji credit (CC BY 4.0, required).
+6. **GitHub Pages.** The site is served from `/courty/`, so set the base path (`experiments.baseUrl` in Expo) and add a GitHub Actions workflow that runs `expo export --platform web` and uploads to Pages. noam must set Settings, Pages, Source: GitHub Actions. `.github/` is noam's area: open that workflow as a separate PR and tell him.
+7. **CI.** Add `lint` and `test` scripts to the app; `pnpm lint` and `pnpm test` must pass for the whole workspace before every PR.
+8. **Working rules.** Branch name `feature/app-<what>` (never `claude/...`), add an `AGENT_LOG.md` entry, update the task status here, and do not edit `backend/`. If the contract is missing something, open a small interface PR and tell noam.
+
 ## Ready: backend (noam-lev)
 
 | ID | Task | Size | Notes |
