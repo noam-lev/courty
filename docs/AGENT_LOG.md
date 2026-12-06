@@ -15,11 +15,11 @@ Template:
 
 ---
 
-## 2026-12-06 · Branch naming rules · [PR #3](https://github.com/noam-lev/courty/pull/3)
+## 2026-12-06 · Branch naming rules, no mutual review · [PR #3](https://github.com/noam-lev/courty/pull/3)
 - **By:** noam-lev (Claude Code)
-- **What:** Branch names must now describe the work: `<type>/<area>-<what>`. Generic names like `claude/...` are not allowed, and merged branches are deleted.
-- **Added/changed:** `CLAUDE.md` (Branches and PRs).
-- **Notes for the other side:** Name your branches by the new rule, e.g. `feature/app-home-cards`.
+- **What:** Branch names must now describe the work: `<type>/<area>-<what>`. Generic names like `claude/...` are not allowed, and merged branches are deleted. Dropped mutual review: noam-lev's PRs are not reviewed by shoham717.
+- **Added/changed:** `CLAUDE.md` (Who owns what, Branches and PRs), `.github/CODEOWNERS` (shared files on noam-lev only), `SPEC.md` (§11, §13).
+- **Notes for the other side:** Name your branches by the new rule, e.g. `feature/app-home-cards`. You won't be asked to review noam-lev's PRs.
 
 ## 2026-12-06 · Agent log and frontend code owners · [PR #2](https://github.com/noam-lev/courty/pull/2)
 - **By:** noam-lev (Claude Code)
