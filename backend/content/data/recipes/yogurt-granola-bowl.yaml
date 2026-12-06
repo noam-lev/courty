@@ -12,9 +12,10 @@ times:
   cook_min: 0
   total_min: 5
 effort: quick
-tags: [vegetarian, kosher, dairy, no-cook]
+tags: [vegetarian, kosher, dairy, no-cook, breakfast]
 allergens: [milk, gluten, tree-nuts]
 servings: 1
+image: twemoji:1f963
 ingredients:
   - { ref: natural-yogurt, amount: 200, unit: g }
   - { ref: banana, amount: 1, unit: piece }

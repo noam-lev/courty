@@ -12,9 +12,10 @@ times:
   cook_min: 5
   total_min: 20
 effort: medium
-tags: [vegan, vegetarian, kosher, parve]
+tags: [vegan, vegetarian, kosher, parve, lunch, dinner]
 allergens: [gluten]
 servings: 3
+image: twemoji:1f957
 ingredients:
   - { ref: couscous, amount: 200, unit: g }
   - { ref: water, amount: 250, unit: ml }

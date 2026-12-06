@@ -12,9 +12,10 @@ times:
   cook_min: 0
   total_min: 10
 effort: quick
-tags: [kosher, parve, high-protein, no-cook]
+tags: [kosher, parve, high-protein, no-cook, lunch, dinner]
 allergens: [fish, eggs, mustard, gluten]
 servings: 2
+image: twemoji:1f96a
 ingredients:
   - { ref: canned-tuna, amount: 160, unit: g, note: { he: משקל מסונן, en: drained weight } }
   - { ref: mayonnaise, amount: 30, unit: g }

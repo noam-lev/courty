@@ -12,9 +12,10 @@ times:
   cook_min: 45
   total_min: 55
 effort: elaborate
-tags: [vegan, vegetarian, gluten-free, kosher, parve]
+tags: [vegan, vegetarian, gluten-free, kosher, parve, lunch, dinner]
 allergens: []
 servings: 4
+image: twemoji:1f35b
 ingredients:
   - { ref: brown-lentils, amount: 200, unit: g }
   - { ref: white-rice, amount: 200, unit: g }

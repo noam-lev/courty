@@ -12,9 +12,10 @@ times:
   cook_min: 35
   total_min: 45
 effort: elaborate
-tags: [vegan, vegetarian, gluten-free, kosher, parve, one-pan]
+tags: [vegan, vegetarian, gluten-free, kosher, parve, one-pan, lunch, dinner]
 allergens: []
 servings: 4
+image: twemoji:1f35c
 ingredients:
   - { ref: red-lentils, amount: 250, unit: g }
   - { ref: onion, amount: 1, unit: piece }

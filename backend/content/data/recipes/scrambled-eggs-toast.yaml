@@ -12,9 +12,10 @@ times:
   cook_min: 5
   total_min: 8
 effort: quick
-tags: [vegetarian, kosher, dairy, high-protein]
+tags: [vegetarian, kosher, dairy, high-protein, breakfast]
 allergens: [eggs, milk, gluten]
 servings: 1
+image: twemoji:1f95a
 ingredients:
   - { ref: egg, amount: 3, unit: piece }
   - { ref: milk, amount: 30, unit: ml }

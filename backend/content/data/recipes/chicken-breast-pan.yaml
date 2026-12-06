@@ -12,9 +12,10 @@ times:
   cook_min: 15
   total_min: 20
 effort: medium
-tags: [gluten-free, kosher, meat, high-protein]
+tags: [gluten-free, kosher, meat, high-protein, lunch, dinner]
 allergens: []
 servings: 2
+image: twemoji:1f357
 ingredients:
   - { ref: chicken-breast, amount: 400, unit: g }
   - { ref: olive-oil, amount: 15, unit: ml }

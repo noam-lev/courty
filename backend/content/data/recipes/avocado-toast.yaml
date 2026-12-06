@@ -12,9 +12,10 @@ times:
   cook_min: 3
   total_min: 8
 effort: quick
-tags: [vegan, vegetarian, kosher, parve]
+tags: [vegan, vegetarian, kosher, parve, breakfast, lunch]
 allergens: [gluten]
 servings: 1
+image: twemoji:1f951
 ingredients:
   - { ref: bread-slice, amount: 2, unit: piece }
   - { ref: avocado, amount: 1, unit: piece }

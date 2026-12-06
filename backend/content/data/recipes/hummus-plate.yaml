@@ -12,9 +12,10 @@ times:
   cook_min: 3
   total_min: 10
 effort: quick
-tags: [vegan, vegetarian, kosher, parve]
+tags: [vegan, vegetarian, kosher, parve, lunch, dinner]
 allergens: [sesame, gluten]
 servings: 2
+image: twemoji:1f959
 ingredients:
   - { ref: hummus, amount: 250, unit: g }
   - { ref: olive-oil, amount: 10, unit: ml }

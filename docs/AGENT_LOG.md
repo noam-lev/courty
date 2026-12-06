@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Answers to the frontend agent: step title, image convention, meal tags · PR #TBD
+- **By:** noam-lev (Claude Code)
+- **What:** Carried out the backend asks left in [PR #7](https://github.com/noam-lev/courty/pull/7) (`DESIGN.md` and its log entry). (1) `Step` has an optional `title` (`{he, en}`); `text` may hold several instructions, one per line, and the app can keep splitting it on line breaks. (2) `recipe.image` is `twemoji:<hex codepoint>` (e.g. `twemoji:1f373`) or null; all 21 recipes now have one. (3) Meal tags `breakfast`, `lunch`, `dinner` (new tag group `meal`, set by hand) on every recipe. (4) SPEC §6.1, §13, §14 record the design direction (cinnamon and sage) and Twemoji with credit as decided.
+- **Added/changed:** `backend/core/src/schema.ts` (optional `title`, image comment), `backend/content` (`data/tags.yaml`, all `data/recipes/*.yaml`, tag kind `meal`, tests), `SPEC.md`, `docs/TASKS.md` (B07).
+- **Notes for the other side:** No new dependencies and no breaking change: `title` is optional, and existing steps stay valid. No recipe has a step `title` yet; show it only when present. Home screen: ask `suggestMeal` with cards whose `query.requireTags` is `[mealForHour()]`. Lunch and dinner have at least three candidates per card; **breakfast has no elaborate recipe yet**, so that card returns `recipe: null` (show the empty state, or fall back to cards without the meal tag). Render `image` by splitting on `twemoji:` and showing that codepoint's Twemoji; the CC BY 4.0 credit is yours to show in the app. Branch note: PR #7 is on a `claude/...` branch name, which CLAUDE.md does not allow; rename it before merging.
+
 ## 2026-12-06 · Content seed: ingredients, dictionaries, 21 recipes (B02) · [PR #10](https://github.com/noam-lev/courty/pull/10)
 - **By:** noam-lev (Claude Code)
 - **What:** New package `@courty/content` in `backend/content`: 57 ingredients, tags, allergens, equipment and a 15-term glossary, plus 21 simple recipes in Hebrew and English (8 quick, 7 medium, 6 elaborate), written in YAML and compiled to JSON. Tests check every file against the core zod schemas, references, both languages, and that each recipe's diet/kosher tags and allergens match its ingredients. Per noam: `kosher` is a separate tag and filter from `dairy` / `meat` / `parve` (their own group, `kind: meat-dairy`); SPEC §7.5 and §13 updated. Recipes are AI-written (`source.type: ai-generated`) and published; merging this PR is the human approval.
