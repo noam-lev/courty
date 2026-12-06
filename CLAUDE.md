@@ -59,7 +59,7 @@ Two developers, each on a separate part. Ownership is enforced through `.github/
 | Side | Paths | Owner |
 |---|---|---|
 | Backend / logic / content | `packages/core`, `packages/content`, `packages/adapters-*` (guess), `tools/` | noam-lev |
-| Frontend / UI | `apps/app`, `packages/ui-tokens`, `packages/i18n` | the frontend collaborator (TODO: GitHub login) |
+| Frontend / UI | `apps/app`, `packages/ui-tokens`, `packages/i18n` | shoham717 |
 
 Shared files (`CLAUDE.md`, `SPEC.md`, root config, CI) need review from both.
 
@@ -71,11 +71,22 @@ Cross-side changes: if your work needs a change on the other side (for example a
 - Flow: `feature/<short-name>` (or `fix/...`) branched from `dev` -> PR into `dev` -> after review and green CI, merge. `dev` -> `main` by PR when a stable point is reached.
 - No direct pushes to `dev` or `main`. Every PR needs 1 approving review from the other developer.
 - Keep PRs small and on one side when possible. Describe what changed, why, and how it was tested.
+- Every PR into `dev` adds an entry to [docs/AGENT_LOG.md](docs/AGENT_LOG.md) (see below).
 - A new decision goes into SPEC.md §13 (decision log) with a date, in the same PR. Don't leave decisions only in chat.
+
+## Agent log (required)
+
+[docs/AGENT_LOG.md](docs/AGENT_LOG.md) is the running record of what was merged into `dev` and by whom, so each developer and agent can catch up on the other side's work.
+
+- **Every PR into `dev` must add one entry**, newest on top, as part of the PR itself, so the entry lands with the merge. Direct pushes to `dev` are not allowed, so do not add it after merging.
+- If a PR was merged without an entry, add the missing entry in your next PR.
+- Entry format: date, author and agent, PR link, a short summary of what was done and added, and the files or areas touched. Mention new dependencies, new Ports or template changes, and anything the other side has to act on.
+- Before starting work, read the newest entries to see what changed since you last worked.
 
 ## For AI assistants
 
-- Read SPEC.md sections relevant to the task before writing code.
+- Read SPEC.md sections relevant to the task, and the newest entries in docs/AGENT_LOG.md, before writing code.
+- Add your entry to docs/AGENT_LOG.md in every PR into `dev`.
 - Stay inside your developer's side unless the task says otherwise; flag cross-side needs instead of silently editing.
 - Don't promote a **[הצעה]** to decided on your own. Ask, or note it in the PR.
 - Don't add dependencies casually; mention every new dependency in the PR description.

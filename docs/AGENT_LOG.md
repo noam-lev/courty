@@ -1,0 +1,34 @@
+# Agent log
+
+What each developer or agent merged into `dev`. Newest entry on top.
+Every PR into `dev` adds one entry as part of the PR (rules in [CLAUDE.md](../CLAUDE.md#agent-log-required)).
+
+Template:
+
+```
+## YYYY-MM-DD · <short title> · PR #<n>
+- **By:** <GitHub login> (<agent, e.g. Claude Code>, or "by hand")
+- **What:** what was done and why, in one to three lines.
+- **Added/changed:** files or areas touched.
+- **Notes for the other side:** new dependencies, Ports, template changes, follow-ups. "None" if none.
+```
+
+---
+
+## 2026-12-06 · Agent log and frontend code owners · PR #2
+- **By:** noam-lev (Claude Code)
+- **What:** Added this log and the rule that every PR into `dev` adds an entry. Set shoham717 as owner of the frontend side.
+- **Added/changed:** `docs/AGENT_LOG.md`, `CLAUDE.md` (Agent log section, ownership table), `.github/CODEOWNERS`.
+- **Notes for the other side:** From now on, add an entry here in every PR into `dev`. shoham717 is auto-requested on PRs that touch `apps/app`, `packages/ui-tokens`, `packages/i18n` and shared files.
+
+## 2026-12-06 · Collaboration setup · [PR #1](https://github.com/noam-lev/courty/pull/1)
+- **By:** noam-lev (Claude Code)
+- **What:** Shared rules for both developers and their agents, code ownership, and a minimal CI.
+- **Added/changed:** `CLAUDE.md`, `.github/CODEOWNERS`, `.github/workflows/ci.yml`.
+- **Notes for the other side:** Read `CLAUDE.md` before starting. CI runs lint + test on every PR and skips them until a `package.json` exists. Package manager not decided yet (pnpm suggested).
+
+## 2026-12-06 · Project spec · commit 80e654c
+- **By:** noam-lev
+- **What:** Added SPEC.md, the source of truth for product and architecture (Hebrew).
+- **Added/changed:** `SPEC.md`.
+- **Notes for the other side:** Read it. Decisions go into its §13 log.
