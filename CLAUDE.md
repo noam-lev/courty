@@ -16,23 +16,25 @@ Status labels used in SPEC.md: **[הוחלט]** decided, **[הצעה]** proposal
 ## Repository layout (monorepo, per SPEC.md §4.2)
 
 ```
-apps/app/              Expo app: web + iOS + Android (screens, components, features/*)
-packages/core/         Recipe model, units, scaling, filters, validation. Pure TS. Also core/ports
-packages/content/      Recipes as files (YAML/JSON), illustrations, ingredient dictionary
-packages/i18n/         UI strings in he + en (JSON, one key per string)
-packages/ui-tokens/    Colors, spacing, fonts
-packages/adapters-*/   Platform implementations of ports (Supabase, notifications, ...)
-tools/importer/        Recipe import (paste, URL, screenshot, video) -> draft in the template
-tools/validate/        Validates every recipe in packages/content
+backend/                       Backend side (noam-lev). One pnpm workspace package per folder
+  core/                        Recipe model, units, scaling, filters, validation. Pure TS. Also core/ports
+  content/                     Recipes as files (YAML), illustrations, ingredient dictionary, tags, allergens
+  adapters/<name>/             Platform implementations of ports (Supabase, notifications, ...)
+  tools/importer/              Recipe import (paste, URL, screenshot, video) -> draft in the template
+  tools/validate/              Validates every recipe in backend/content
+frontend/                      Frontend side (shoham717)
+  app/                         Expo app: web + iOS + Android (screens, components, features/*)
+  i18n/                        UI strings in he + en (JSON, one key per string)
+  ui-tokens/                   Colors, spacing, fonts
 ```
 
-Only the folders needed so far exist (`packages/core`); create the others as the work needs them. **Package manager: pnpm workspaces** (decided 2026-12-06). Language: TypeScript strict. Tests: vitest. Run `pnpm install`, `pnpm lint`, `pnpm test` from the root. Other decided tooling for the backend side: recipe content is written as YAML and compiled to JSON at build time; schemas and validation use zod.
+The repo is split into two top-level folders, `backend/` and `frontend/`, one per developer (decided 2026-12-06). Only `backend/core` exists so far; create the others as the work needs them. Shared config stays at the root (`package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`). **Package manager: pnpm workspaces** (decided 2026-12-06). Language: TypeScript strict. Tests: vitest. Run `pnpm install`, `pnpm lint`, `pnpm test` from the root. Other decided tooling for the backend side: recipe content is written as YAML and compiled to JSON at build time; schemas and validation use zod.
 
 ## Hard rules
 
-1. **Layers point down only.** UI -> Features -> Core + Ports. `packages/core` never imports React, React Native, Expo, Supabase or any other layer.
+1. **Layers point down only.** UI -> Features -> Core + Ports. `backend/core` never imports React, React Native, Expo, Supabase or any other layer.
 2. **Platform-specific code only behind a Port** (`RecipeRepository`, `UserRepository`, `Notifier`, `ShareIntake`, `ScreenAwake`, `Storage`, `RecipeAssistant`, `Analytics`). Adapters are injected at runtime. A new platform means new adapters, not changes in core or features.
-3. **No hardcoded UI text.** Every user-facing string goes through `packages/i18n`. Never write Hebrew or English literals in a component. A lint rule will enforce this.
+3. **No hardcoded UI text.** Every user-facing string goes through `frontend/i18n`. Never write Hebrew or English literals in a component. A lint rule will enforce this.
 4. **RTL-safe styling.** Use logical values (`start`/`end`, `marginStart`, ...), never `left`/`right`.
 5. **The recipe template is the contract** (SPEC.md §6). Manual, URL, TikTok or AI-generated recipes all end up in the same structure:
    - every text field is `{he, en}`; a missing language falls back and is flagged;
@@ -40,7 +42,7 @@ Only the folders needed so far exist (`packages/core`); create the others as the
    - amounts are stored in one internal metric unit (g, ml, piece); display converts;
    - `tags`/`allergens` are computed from ingredients and confirmed by hand; contradictions are errors.
 6. **Timers store the end time**, not the remaining time.
-7. **Content is data.** A new recipe is a new file in `packages/content`, not a code change. No recipe enters the catalog without human approval. Never store the original source (video, image, full text); store the rewritten template, a source link and the creator credit.
+7. **Content is data.** A new recipe is a new file in `backend/content`, not a code change. No recipe enters the catalog without human approval. Never store the original source (video, image, full text); store the rewritten template, a source link and the creator credit.
 8. **Simple first.** No new layers, services, caches or databases without a proven need.
 9. **No secrets in code.** Environment variables only; `.env` is gitignored (`.env.example` is allowed).
 10. **Naming:** code and identifiers in English. Code comments in English or Hebrew.
@@ -48,8 +50,8 @@ Only the folders needed so far exist (`packages/core`); create the others as the
 
 ## Tests
 
-- `packages/core` has unit tests, especially units, conversions and scaling, where bugs are silent.
-- `tools/validate` runs on every recipe before merge.
+- `backend/core` has unit tests, especially units, conversions and scaling, where bugs are silent.
+- `backend/tools/validate` runs on every recipe before merge.
 - Every PR must pass CI (`.github/workflows/ci.yml`: lint + test). CI skips steps that don't exist yet, so add `lint` and `test` scripts as soon as there is code.
 
 ## Who owns what
@@ -58,8 +60,8 @@ Two developers, each on a separate part. Ownership is enforced through `.github/
 
 | Side | Paths | Owner |
 |---|---|---|
-| Backend / logic / content | `packages/core`, `packages/content`, `packages/adapters-*` (guess), `tools/` | noam-lev |
-| Frontend / UI | `apps/app`, `packages/ui-tokens`, `packages/i18n` | shoham717 |
+| Backend / logic / content | `backend/` (all of it) | noam-lev |
+| Frontend / UI | `frontend/` (all of it) | shoham717 |
 
 Shared files (`CLAUDE.md`, `SPEC.md`, root config, CI) are owned by noam-lev.
 
@@ -71,7 +73,7 @@ Cross-side changes: if your work needs a change on the other side (for example a
 - Flow: a branch from `dev` named by the rules below -> PR into `dev` -> after review and green CI, merge. `dev` -> `main` by PR when a stable point is reached.
 - **Branch names must say what the branch does:** `<type>/<area>-<what>`, English, lowercase, kebab-case.
   - `type`: `feature`, `fix`, `refactor`, `docs`, `chore` (config, CI, dependencies), `content` (recipes only).
-  - `area`: `core`, `content`, `adapters`, `tools`, `app`, `i18n`, `tokens`, `ci`, `repo` (repo-wide).
+  - `area`: `core`, `content`, `adapters`, `tools`, `app`, `i18n`, `tokens`, `ci`, `repo` (repo-wide). Backend areas live in `backend/`, frontend areas in `frontend/`.
   - Examples: `feature/core-unit-conversion`, `fix/app-timer-bar-rtl`, `content/shakshuka-quick`, `chore/ci-node-version`.
   - Not allowed: generic or tool-generated names such as `claude/...`, `test`, `wip`, `patch-1`, `my-branch`. AI agents must rename or create the branch by these rules before pushing.
   - Delete the branch after its PR is merged.

@@ -15,6 +15,13 @@ Template:
 
 ---
 
+## 2026-12-06 · Core contract: recipe types, Ports, in-memory repo · [PR #5](https://github.com/noam-lev/courty/pull/5)
+- **By:** noam-lev (Claude Code)
+- **What:** Backend plan stage 1. The types the UI builds against, with zod schemas, the v1 Ports, timer helpers, language fallback, and an in-memory `RecipeRepository` with sample recipes.
+- **Also in this PR:** the repo is split into two top-level folders, `backend/` and `frontend/` (noam's decision). `packages/core` moved to `backend/core`. Workspace globs, `CLAUDE.md`, `SPEC.md` (§3, §4.2, §13, §14) and `CODEOWNERS` were updated; CODEOWNERS now maps `/backend/` to noam-lev and `/frontend/` to shoham717.
+- **Added/changed:** `backend/core/src/*` (`schema.ts`, `timer.ts`, `language.ts`, `ports/`, `testing/`), tests, `backend/core/package.json`.
+- **Notes for the other side:** Put your packages under `frontend/` (`frontend/app`, `frontend/i18n`, `frontend/ui-tokens`); the workspace already picks up `frontend/*`. New dependency: `zod` (in `@courty/core`). New Ports: `RecipeRepository`, `Storage`, `ScreenAwake`, `Notifier`. `frontend/app` can use `createInMemoryRecipeRepository(sampleRecipes, sampleIngredients)` and `sampleCards` until real content exists. `resolveText(text, lang)` returns `{text, isFallback}`. Timers hold `endsAt` (epoch ms). Changes to these types should come as a small PR, since the UI depends on them.
+
 ## 2026-12-06 · Monorepo scaffold (pnpm, TypeScript, vitest) · [PR #4](https://github.com/noam-lev/courty/pull/4)
 - **By:** noam-lev (Claude Code)
 - **What:** Backend plan stage 0. pnpm workspaces, shared strict tsconfig, vitest, root `lint`/`test` scripts, and an empty `@courty/core` package so CI runs for real.
