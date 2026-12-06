@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Core contract: recipe types, Ports, in-memory repo · PR #TBD
+## 2026-12-06 · Core contract: recipe types, Ports, in-memory repo · [PR #5](https://github.com/noam-lev/courty/pull/5)
 - **By:** noam-lev (Claude Code)
 - **What:** Backend plan stage 1. The types the UI builds against, with zod schemas, the v1 Ports, timer helpers, language fallback, and an in-memory `RecipeRepository` with sample recipes.
 - **Added/changed:** `packages/core/src/*` (`schema.ts`, `timer.ts`, `language.ts`, `ports/`, `testing/`), tests, `packages/core/package.json`.
