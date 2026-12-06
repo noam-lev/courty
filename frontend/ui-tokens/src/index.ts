@@ -121,3 +121,18 @@ export const deck = {
   /** Flip animation duration, in milliseconds. */
   durationMs: 380,
 } as const;
+
+/**
+ * Card shadow, strong enough that a card stands out clearly from the
+ * background. Dark mode adds a faint border because shadows barely show on dark.
+ */
+export const cardShadow: Record<ColorScheme, { border: string; shadow: string }> = {
+  light: {
+    border: 'rgba(46, 30, 22, 0.08)',
+    shadow: '0 2px 5px rgba(46, 30, 22, 0.14), 0 14px 30px -8px rgba(46, 30, 22, 0.38)',
+  },
+  dark: {
+    border: 'rgba(241, 228, 214, 0.12)',
+    shadow: '0 2px 6px rgba(0, 0, 0, 0.5), 0 14px 30px -8px rgba(0, 0, 0, 0.7)',
+  },
+};
