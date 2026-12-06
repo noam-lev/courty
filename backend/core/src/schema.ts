@@ -31,6 +31,8 @@ export const IngredientSchema = z.object({
   names: LocalizedTextSchema,
   category: z.string().min(1),
   densityGPerMl: z.number().positive().optional(),
+  /** How the US system measures it: `tablespoon_based` (butter) uses spoons instead of cups. Default is cups. */
+  cupMode: z.enum(["cup", "tablespoon_based"]).optional(),
   tags: z.array(TagIdSchema).default([]),
   allergens: z.array(AllergenIdSchema).default([]),
   substitutes: z

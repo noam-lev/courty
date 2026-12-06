@@ -15,6 +15,14 @@ Template:
 
 ---
 
+## 2026-12-06 · Units and amount formatting (B06) · PR #TBD
+- **By:** noam-lev (Claude Code)
+- **What:** `backend/core/src/units.ts` adds `displayAmount(amount, unit, ingredient, system = "metric")`, which turns a stored amount (g, ml, piece) into `{ quantity, unit, value }`. Pieces keep kitchen fractions (0.25 shows "¼", 1.5 shows "1½"). Metric rounds like a recipe and switches to kg/l from 1000. Weights under 2 g become `pinch` (empty quantity). US mode gives tsp, tbsp and cup, converting weights through `densityGPerMl`; with no density a weight stays in grams. New optional `Ingredient.cupMode` (`tablespoon_based` for butter-like items). Also exports `toMl` and `toGrams`.
+- **Added/changed:** `backend/core/src/units.ts`, `units.test.ts`, `schema.ts` (optional `cupMode`), `index.ts`, `docs/TASKS.md`.
+- **Notes for the other side:** `DisplayUnit` is a key, not text: `g kg ml l tsp tbsp cup pinch piece`. Please add translated labels (he/en, with plurals; `piece` and the quantity-less `pinch` read as "a pinch of X") in `frontend/i18n`, and replace the local `formatAmount` in `lib/format.ts` (PR #17) with `displayAmount`. Ingredient name plurals ("lemons") are not handled here. A unit system setting in the UI is optional for v1 (default `metric`). No new dependencies.
+
+---
+
 ## 2026-12-06 · Image references, decisions on navigation, translation and timers · [PR #18](https://github.com/noam-lev/courty/pull/18)
 - **By:** noam-lev (Claude Code)
 - **What:** noam approved Expo Router, i18next + react-i18next, and "no background notifications for timers in v1" (SPEC §3, §12, §13 updated). noam does not like the Twemoji illustrations and will likely replace them, so `recipe.image` is now an opaque reference with three forms: `twemoji:<hex>`, an `https://` URL, or `/recipes/<file>` (a file in `backend/content/assets/recipes/`, copied by the content build into the generated, gitignored `frontend/app/public/recipes/`). Content tests check the form and that asset files exist. Steps to swap are in `backend/content/README.md`.
