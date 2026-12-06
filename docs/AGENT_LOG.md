@@ -21,6 +21,12 @@ Template:
 - **Added/changed:** `frontend/app` (`features/cook/*`, `lib/format.ts`, `app/recipe/[id].tsx`, `Icon` fix for RTL), `frontend/i18n` (`cook.*` keys with Hebrew plurals, he + en), `docs/TASKS.md` (F04, F05 done).
 - **Notes for the other side:** No new dependencies, no `backend/` changes. Equipment names come through `services.equipment` (the composition root reads `@courty/content`). Amounts show metric only (g, ml, pieces) until B06 (unit conversion and formatting) exists; swap `formatAmount` for it then. `Notifier` is called with `scheduleTimerEnd`/`cancel` but is a no-op in v1, so timers only alert inside the app.
 
+## 2026-12-06 · Home screen visual fixes: deck edge, sharp images, search field · [PR #16](https://github.com/noam-lev/courty/pull/16)
+- **By:** Shoham717 (Claude Code)
+- **What:** The card waiting on the right is now invisible at rest, so no leftover of the previous card shows at the page edge, and the app shell clips overflow so the page cannot scroll sideways. Twemoji now loads as SVG (was a 72px PNG scaled up, which looked pixelated). The search field row has a fixed height so opening search no longer shifts the deck, and the browser focus outline is gone. Search is still UI only until L01.
+- **Added/changed:** `frontend/app` (`app/_layout.tsx`, `app/index.tsx`, `src/lib/deck.ts`, `src/lib/twemoji.ts` and its test).
+- **Notes for the other side:** None. No new dependencies. Cook mode untouched.
+
 ## 2026-12-06 · Image references, decisions on navigation, translation and timers · [PR #18](https://github.com/noam-lev/courty/pull/18)
 - **By:** noam-lev (Claude Code)
 - **What:** noam approved Expo Router, i18next + react-i18next, and "no background notifications for timers in v1" (SPEC §3, §12, §13 updated). noam does not like the Twemoji illustrations and will likely replace them, so `recipe.image` is now an opaque reference with three forms: `twemoji:<hex>`, an `https://` URL, or `/recipes/<file>` (a file in `backend/content/assets/recipes/`, copied by the content build into the generated, gitignored `frontend/app/public/recipes/`). Content tests check the form and that asset files exist. Steps to swap are in `backend/content/README.md`.

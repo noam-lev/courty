@@ -13,7 +13,8 @@ export interface LevelStyle {
  * Level -1 (and anything lower) is "flown off to the right", waiting to come back on a swipe left.
  */
 export function levelStyle(level: number, width: number): LevelStyle {
-  if (level < 0) return { x: width * 1.15, rotate: 8, scale: 1, opacity: 1 };
+  // Invisible at rest, so no edge of it shows at the screen side; it fades in while it is dragged back.
+  if (level < 0) return { x: width * 1.4, rotate: 8, scale: 1, opacity: 0 };
   return {
     x: -deck.peekOffset * level,
     rotate: deck.peekRotate * level,
