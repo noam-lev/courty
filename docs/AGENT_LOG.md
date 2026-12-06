@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Design language and UI tokens · PR #TBD
+- **By:** Shoham717 (Claude Code)
+- **What:** courty's design language, chosen by shoham: palette "cinnamon and sage" in light and dark, Varela Round, very rounded shapes, Twemoji illustrations, home screen by time of day with swipeable cards, cooking mode as step cards.
+- **Added/changed:** `frontend/ui-tokens/` (new `@courty/ui-tokens` package: `src/index.ts`, `DESIGN.md`), `pnpm-lock.yaml`.
+- **Notes for the other side:** Please mark the design direction and the illustration source as decided in SPEC.md §13/§14 (shared file, so not edited here). Twemoji is CC BY 4.0 and needs a visible credit in the app. `mealForHour()` decides breakfast/lunch/dinner from the device clock; recipe content may later want a meal tag so suggestions can match.
+
 ## 2026-12-06 · Core contract: recipe types, Ports, in-memory repo · [PR #5](https://github.com/noam-lev/courty/pull/5)
 - **By:** noam-lev (Claude Code)
 - **What:** Backend plan stage 1. The types the UI builds against, with zod schemas, the v1 Ports, timer helpers, language fallback, and an in-memory `RecipeRepository` with sample recipes.

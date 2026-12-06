@@ -1,0 +1,104 @@
+// Design tokens for courty. Source of truth for every color, font, radius and
+// spacing value in the app. Screens use these tokens only, never raw values.
+// The written design language is in ../DESIGN.md.
+
+export type ColorScheme = 'light' | 'dark';
+
+export interface Palette {
+  /** App background. */
+  background: string;
+  /** Cards, sheets, inputs. */
+  surface: string;
+  /** Main text. */
+  text: string;
+  /** Secondary text: meta lines, hints. */
+  textMuted: string;
+  /** Main brand color: primary buttons, "easy" tag, progress. */
+  primary: string;
+  /** Text and icons on top of `primary`. */
+  onPrimary: string;
+  /** Soft sage green: secondary tags, ingredient chips, focus rings. */
+  sage: string;
+  /** Soft apricot: timers, warm highlights. Use sparingly. */
+  apricot: string;
+}
+
+/** Palette "Cinnamon and sage" (קינמון ומרווה). */
+export const colors: Record<ColorScheme, Palette> = {
+  light: {
+    background: '#F3E7DA',
+    surface: '#FBF5EE',
+    text: '#2E1E16',
+    textMuted: '#76604F',
+    primary: '#6B3F2A',
+    onPrimary: '#FFFFFF',
+    sage: '#7F9C6B',
+    apricot: '#D4A07A',
+  },
+  dark: {
+    background: '#17110D',
+    surface: '#241A14',
+    text: '#F1E4D6',
+    textMuted: '#B39F8C',
+    primary: '#C98A62',
+    onPrimary: '#17110D',
+    sage: '#A3BE8C',
+    apricot: '#D9AE88',
+  },
+};
+
+/** One rounded family for headings and body (supports Hebrew and English). */
+export const fonts = {
+  heading: 'Varela Round',
+  body: 'Varela Round',
+} as const;
+
+/** Font sizes in points. Cooking mode uses the `step*` sizes. */
+export const fontSize = {
+  caption: 13,
+  body: 16,
+  cardTitle: 23,
+  screenTitle: 30,
+  stepTitle: 27,
+  stepBody: 20,
+} as const;
+
+/** Very rounded shapes. */
+export const radius = {
+  sm: 12,
+  md: 24,
+  pill: 999,
+} as const;
+
+/** Spacing scale in points. */
+export const space = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+} as const;
+
+/** Minimum tap target sizes in points. */
+export const touch = {
+  min: 44,
+  cooking: 56,
+} as const;
+
+/** Illustration set. Twemoji requires visible credit in the app (CC BY 4.0). */
+export const illustrations = {
+  set: 'twemoji',
+  license: 'CC BY 4.0',
+  credit: 'Illustrations: Twemoji by Twitter, Inc and other contributors, CC BY 4.0',
+  source: 'https://github.com/jdecked/twemoji',
+} as const;
+
+export type Meal = 'breakfast' | 'lunch' | 'dinner';
+
+/** Which meal the home screen is about, from the device's local hour. */
+export function mealForHour(hour: number): Meal {
+  if (hour >= 5 && hour < 11) return 'breakfast';
+  if (hour >= 11 && hour < 17) return 'lunch';
+  return 'dinner';
+}
