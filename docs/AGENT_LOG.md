@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Task board and V1 decisions · PR #TBD
+## 2026-12-06 · Task board and V1 decisions · [PR #6](https://github.com/noam-lev/courty/pull/6)
 - **By:** noam-lev (Claude Code)
 - **What:** Added `docs/TASKS.md`, the list of V1 work per side with rules for agents (take only `Ready` tasks of your side). Recorded noam's decisions in SPEC §13/§14: internal import (manual or URL crawler), guest mode kept modular, meal suggestion tab with three different recipes and a "three new" button, search later.
 - **Added/changed:** `docs/TASKS.md`, `SPEC.md` (§13, §14), `CLAUDE.md` (For AI assistants).
