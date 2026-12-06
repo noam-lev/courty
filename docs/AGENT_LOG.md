@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Units and amount formatting (B06) · PR #TBD
+## 2026-12-06 · Units and amount formatting (B06) · [PR #19](https://github.com/noam-lev/courty/pull/19)
 - **By:** noam-lev (Claude Code)
 - **What:** `backend/core/src/units.ts` adds `displayAmount(amount, unit, ingredient, system = "metric")`, which turns a stored amount (g, ml, piece) into `{ quantity, unit, value }`. Pieces keep kitchen fractions (0.25 shows "¼", 1.5 shows "1½"). Metric rounds like a recipe and switches to kg/l from 1000. Weights under 2 g become `pinch` (empty quantity). US mode gives tsp, tbsp and cup, converting weights through `densityGPerMl`; with no density a weight stays in grams. New optional `Ingredient.cupMode` (`tablespoon_based` for butter-like items). Also exports `toMl` and `toGrams`.
 - **Added/changed:** `backend/core/src/units.ts`, `units.test.ts`, `schema.ts` (optional `cupMode`), `index.ts`, `docs/TASKS.md`.
