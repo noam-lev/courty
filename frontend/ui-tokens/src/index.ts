@@ -105,9 +105,10 @@ export function mealForHour(hour: number): Meal {
 
 /**
  * Card deck: cards lie on top of each other, the ones underneath peek out on
- * the left. Swiping the top card from right to left (or "next") sends it off
- * to the left and reveals the card below; swiping left to right brings the
- * previous card back. Used on the home screen and in cooking mode.
+ * the left. Swiping right (or the right arrow) goes to the next card: the top
+ * card flies off to the right and reveals the one below. Swiping left (or the
+ * left arrow) brings the previous card back. Used on the home screen and in
+ * cooking mode.
  */
 export const deck = {
   /** How many cards peek out under the top card. */
@@ -115,7 +116,9 @@ export const deck = {
   /** Horizontal offset per card underneath, in points (toward the left). */
   peekOffset: 12,
   /** Rotation per card underneath, in degrees (counterclockwise). */
-  peekRotate: -2.5,
+  peekRotate: -2,
+  /** Scale per card underneath, so it never sticks out below the top card. */
+  peekScaleStep: 0.05,
   /** Drag distance that flips a card, in points. */
   swipeThreshold: 60,
   /** Flip animation duration, in milliseconds. */
