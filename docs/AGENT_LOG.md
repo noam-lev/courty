@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Branch naming rules · PR #3
+- **By:** noam-lev (Claude Code)
+- **What:** Branch names must now describe the work: `<type>/<area>-<what>`. Generic names like `claude/...` are not allowed, and merged branches are deleted.
+- **Added/changed:** `CLAUDE.md` (Branches and PRs).
+- **Notes for the other side:** Name your branches by the new rule, e.g. `feature/app-home-cards`.
+
 ## 2026-12-06 · Agent log and frontend code owners · [PR #2](https://github.com/noam-lev/courty/pull/2)
 - **By:** noam-lev (Claude Code)
 - **What:** Added this log and the rule that every PR into `dev` adds an entry. Set shoham717 as owner of the frontend side.
