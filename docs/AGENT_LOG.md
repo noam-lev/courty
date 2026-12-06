@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Home screen visual fixes: deck edge, sharp images, search field · PR #TBD
+- **By:** Shoham717 (Claude Code)
+- **What:** The card waiting on the right is now invisible at rest, so no leftover of the previous card shows at the page edge, and the app shell clips overflow so the page cannot scroll sideways. Twemoji now loads as SVG (was a 72px PNG scaled up, which looked pixelated). The search field row has a fixed height so opening search no longer shifts the deck, and the browser focus outline is gone. Search is still UI only until L01.
+- **Added/changed:** `frontend/app` (`app/_layout.tsx`, `app/index.tsx`, `src/lib/deck.ts`, `src/lib/twemoji.ts` and its test).
+- **Notes for the other side:** None. No new dependencies. Cook mode untouched.
+
 ## 2026-12-06 · GitHub Pages deploy workflow · [PR #15](https://github.com/noam-lev/courty/pull/15)
 - **By:** noam-lev (Claude Code)
 - **What:** `.github/workflows/pages.yml` builds the Expo web export (`pnpm --filter @courty/app export:web`) on every push to `dev` and publishes it to GitHub Pages at `/courty/`. Without it Pages only served the repo files as they are, and nothing there is a website. Checked locally: the export builds and its `index.html` uses the `/courty` base path.
