@@ -25,8 +25,8 @@ Sizes are guesses: S = days, M = about a week, L = two weeks or more.
 | B07 | Backend items asked for by the frontend agent in PR #7: optional step `title`, `twemoji:` image convention, meal tags (`breakfast`/`lunch`/`dinner`), design decisions in SPEC | B | #11 |
 | F01 | Expo app in `frontend/app` (react-native-web, Expo Router), light/dark theme from tokens, fonts, home placeholder with greeting by time of day, About screen with Twemoji credit, Pages base path `/courty` | F | #13 |
 | F03 | Home screen: stacked swipeable deck of three suggestions for the meal of the hour, "three new ones" with `seenIds`, search button (UI only until L01), light/dark. Includes a placeholder `/recipe/[id]` route until F04 | F | #14 |
-| F04 | Cooking mode: "what to put on the counter" opening card, one card per step (optional title, one line per instruction), progress and steps left, back button, screen kept awake | F | #PR |
-| F05 | Step timers with a fixed active-timers bar, saved through `Storage` (`endsAt`) | F | #PR |
+| F04 | Cooking mode: "what to put on the counter" opening card, one card per step (optional title, one line per instruction), progress and steps left, back button, screen kept awake | F | #17 |
+| F05 | Step timers with a fixed active-timers bar, saved through `Storage` (`endsAt`) | F | #17 |
 | B02 | Content seed in `backend/content`: ingredients, tags, allergens, equipment, glossary, 21 recipes | B | #10 |
 
 ## Ready: frontend (shoham717)

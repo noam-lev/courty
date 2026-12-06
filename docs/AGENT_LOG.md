@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Cooking mode with step cards and timers (F04, F05) · [PR #PR](https://github.com/noam-lev/courty/pull/PR)
+## 2026-12-06 · Cooking mode with step cards and timers (F04, F05) · [PR #17](https://github.com/noam-lev/courty/pull/17)
 - **By:** Shoham717 (Claude Code)
 - **What:** "Let's cook" now opens cooking mode at `/recipe/[id]`: an opening card "what to put on the counter" (equipment from the steps, ingredients with amounts), then one card per step in the same swipeable deck (right is next, left is previous). Top bar with back, "step 3 of 6", steps left, progress bar. Each instruction line gets its own row with a green dot; the step title shows only when present. Steps with a timer get a start button; active timers sit in a fixed bar, store `endsAt` and are saved through the `Storage` Port, a finished timer stays until dismissed. The screen stays awake through `ScreenAwake` while cooking. Last step ends with "Done, enjoy".
 - **Added/changed:** `frontend/app` (`features/cook/*`, `lib/format.ts`, `app/recipe/[id].tsx`, `Icon` fix for RTL), `frontend/i18n` (`cook.*` keys with Hebrew plurals, he + en), `docs/TASKS.md` (F04, F05 done).
