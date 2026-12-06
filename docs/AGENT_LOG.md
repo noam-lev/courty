@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · GitHub Pages deploy workflow · PR #TBD
+## 2026-12-06 · GitHub Pages deploy workflow · [PR #15](https://github.com/noam-lev/courty/pull/15)
 - **By:** noam-lev (Claude Code)
 - **What:** `.github/workflows/pages.yml` builds the Expo web export (`pnpm --filter @courty/app export:web`) on every push to `dev` and publishes it to GitHub Pages at `/courty/`. Without it Pages only served the repo files as they are, and nothing there is a website. Checked locally: the export builds and its `index.html` uses the `/courty` base path.
 - **Added/changed:** `.github/workflows/pages.yml`.
