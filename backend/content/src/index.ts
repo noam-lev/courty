@@ -10,6 +10,7 @@ import equipmentJson from "../dist/equipment.json";
 import glossaryJson from "../dist/glossary.json";
 
 export * from "./schema";
+export * from "./images";
 export { deriveFromIngredients } from "./derive";
 
 // Parsed with the core schemas, so defaults are filled in and bad content fails loudly.

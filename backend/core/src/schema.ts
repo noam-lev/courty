@@ -86,7 +86,7 @@ export const RecipeSchema = z.object({
   servings: z.number().int().positive(),
   ingredients: z.array(RecipeIngredientSchema).min(1),
   steps: z.array(StepSchema).min(1),
-  /** Illustration. Convention: `twemoji:<hex codepoint>`, for example `twemoji:1f373`. Null means no illustration. */
+  /** Illustration: an opaque reference (twemoji:<hex>, an https URL, or /recipes/<file>), or null. See backend/content/README.md. Screens never look inside it. */
   image: z.string().nullable().default(null),
 });
 export type Recipe = z.infer<typeof RecipeSchema>;
