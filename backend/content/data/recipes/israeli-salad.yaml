@@ -1,0 +1,41 @@
+id: israeli-salad
+status: published
+title:
+  he: סלט ישראלי
+  en: Israeli salad
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 10
+  cook_min: 0
+  total_min: 10
+effort: quick
+tags: [vegan, vegetarian, gluten-free, kosher, parve, no-cook]
+allergens: []
+servings: 2
+ingredients:
+  - { ref: tomato, amount: 3, unit: piece }
+  - { ref: cucumber, amount: 3, unit: piece }
+  - { ref: red-onion, amount: 0.5, unit: piece }
+  - { ref: parsley, amount: 10, unit: g }
+  - { ref: lemon, amount: 0.5, unit: piece }
+  - { ref: olive-oil, amount: 30, unit: ml }
+  - { ref: salt, amount: 3, unit: g }
+steps:
+  - id: 1
+    text:
+      he: חותכים את העגבניות והמלפפונים לקוביות קטנות.
+      en: Dice the tomatoes and cucumbers into small cubes.
+    equipment: [cutting-board, knife]
+  - id: 2
+    text:
+      he: קוצצים דק את הבצל ואת הפטרוזיליה.
+      en: Finely chop the onion and the parsley.
+    equipment: [cutting-board, knife]
+  - id: 3
+    text:
+      he: מעבירים הכול לקערה, סוחטים מעל את חצי הלימון, מוסיפים שמן זית ומלח ומערבבים. מגישים מיד.
+      en: Put everything in a bowl, squeeze the half lemon over it, add the olive oil and salt, and mix. Serve right away.
+    equipment: [bowl]

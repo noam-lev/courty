@@ -1,0 +1,46 @@
+id: salmon-pan
+status: published
+title:
+  he: סלמון במחבת עם עגבניות שרי
+  en: Pan salmon with cherry tomatoes
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 5
+  cook_min: 15
+  total_min: 20
+effort: medium
+tags: [gluten-free, kosher, parve, high-protein, one-pan]
+allergens: [fish]
+servings: 2
+ingredients:
+  - { ref: salmon-fillet, amount: 400, unit: g, note: { he: שתי מנות עם עור, en: two skin-on portions } }
+  - { ref: olive-oil, amount: 15, unit: ml }
+  - { ref: salt, amount: 3, unit: g }
+  - { ref: black-pepper, amount: 1, unit: g }
+  - { ref: cherry-tomatoes, amount: 250, unit: g }
+  - { ref: lemon, amount: 1, unit: piece }
+steps:
+  - id: 1
+    text:
+      he: מייבשים את הסלמון בנייר סופג ומתבלים במלח ופלפל.
+      en: Pat the salmon dry with paper towel and season with salt and pepper.
+  - id: 2
+    text:
+      he: מחממים את השמן במחבת על אש בינונית-גבוהה ומניחים את הסלמון כשהעור למטה. מטגנים חמש דקות בלי להזיז.
+      en: Heat the oil in a pan over medium-high heat and lay the salmon skin side down. Cook for five minutes without moving it.
+    timer: { duration_sec: 300 }
+    equipment: [pan]
+  - id: 3
+    text:
+      he: הופכים את הסלמון ומוסיפים את עגבניות השרי סביבו. מבשלים עוד ארבע דקות.
+      en: Flip the salmon and add the cherry tomatoes around it. Cook four more minutes.
+    timer: { duration_sec: 240 }
+    equipment: [spatula]
+  - id: 4
+    text:
+      he: מכבים את האש, סוחטים מעל חצי לימון ומגישים עם פלחי הלימון הנותרים.
+      en: Turn off the heat, squeeze half the lemon over it and serve with the rest of the lemon in wedges.
+    equipment: [knife]

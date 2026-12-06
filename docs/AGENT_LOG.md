@@ -15,6 +15,13 @@ Template:
 
 ---
 
+## 2026-12-06 · Content seed: ingredients, dictionaries, 21 recipes (B02) · [PR #10](https://github.com/noam-lev/courty/pull/10)
+- **By:** noam-lev (Claude Code)
+- **What:** New package `@courty/content` in `backend/content`: 57 ingredients, tags, allergens, equipment and a 15-term glossary, plus 21 simple recipes in Hebrew and English (8 quick, 7 medium, 6 elaborate), written in YAML and compiled to JSON. Tests check every file against the core zod schemas, references, both languages, and that each recipe's diet/kosher tags and allergens match its ingredients. Per noam: `kosher` is a separate tag and filter from `dairy` / `meat` / `parve` (their own group, `kind: meat-dairy`); SPEC §7.5 and §13 updated. Recipes are AI-written (`source.type: ai-generated`) and published; merging this PR is the human approval.
+- **Added/changed:** `backend/content/*` (`data/`, `scripts/build.mjs`, `src/`), `pnpm-lock.yaml`, `docs/TASKS.md` (B02 done, B04 note).
+- **How to use (for the frontend agent):** `import { recipes, ingredients, tags, allergens, equipment, glossary } from "@courty/content"`, then `createInMemoryRecipeRepository(recipes, ingredients)` from `@courty/core` in the dev setup instead of the sample data. Screens still only talk to the injected `RecipeRepository`. `tags`, `allergens`, `equipment` and `glossary` give the `{he, en}` display names for the ids used in recipes (equipment is for the "what to put on the counter" card).
+- **Notes for the other side:** New dev dependency `yaml` (build only); `zod` and `@courty/core` as dependencies of `@courty/content`. No template or Port changes. `dist/` is gitignored and generated on `pnpm install` (a `prepare` script). Densities and some store-bought ingredient tags (bread, granola, parmesan) are guesses, marked in the YAML.
+
 ## 2026-12-06 · Web adapters: Storage, ScreenAwake, Notifier (B03) · [PR #9](https://github.com/noam-lev/courty/pull/9)
 - **By:** noam-lev (Claude Code)
 - **What:** The three v1 Ports now have web implementations in the new package `@courty/adapters-web` (`backend/adapters/web`).

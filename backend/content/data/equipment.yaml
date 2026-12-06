@@ -1,0 +1,35 @@
+# Kitchen equipment referenced by recipe steps (the "what to put on the counter" card).
+- id: cutting-board
+  names: { he: קרש חיתוך, en: Cutting board }
+- id: knife
+  names: { he: סכין, en: Knife }
+- id: bowl
+  names: { he: קערה, en: Bowl }
+- id: fork
+  names: { he: מזלג, en: Fork }
+- id: pan
+  names: { he: מחבת, en: Frying pan }
+- id: pot
+  names: { he: סיר, en: Pot }
+- id: spatula
+  names: { he: מרית, en: Spatula }
+- id: wooden-spoon
+  names: { he: כף עץ, en: Wooden spoon }
+- id: grater
+  names: { he: פומפייה, en: Grater }
+- id: sieve
+  names: { he: מסננת, en: Sieve }
+- id: kettle
+  names: { he: קומקום, en: Kettle }
+- id: toaster
+  names: { he: טוסטר, en: Toaster }
+- id: oven
+  names: { he: תנור, en: Oven }
+- id: baking-dish
+  names: { he: תבנית אפייה, en: Baking dish }
+- id: baking-tray
+  names: { he: מגש תנור, en: Baking tray }
+- id: immersion-blender
+  names: { he: בלנדר מוט, en: Immersion blender }
+- id: plate
+  names: { he: צלחת, en: Plate }

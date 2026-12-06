@@ -1,0 +1,47 @@
+id: cheese-omelette
+status: published
+title:
+  he: חביתת גבינה
+  en: Cheese omelette
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 3
+  cook_min: 5
+  total_min: 8
+effort: quick
+tags: [vegetarian, gluten-free, kosher, dairy, high-protein]
+allergens: [eggs, milk]
+servings: 1
+ingredients:
+  - { ref: egg, amount: 2, unit: piece }
+  - { ref: grated-yellow-cheese, amount: 30, unit: g }
+  - { ref: scallion, amount: 1, unit: piece }
+  - { ref: butter, amount: 5, unit: g, substitutes: [olive-oil] }
+  - { ref: salt, amount: 1, unit: g }
+  - { ref: black-pepper, amount: 0.5, unit: g }
+steps:
+  - id: 1
+    text:
+      he: קוצצים את הבצל הירוק וטורפים אותו בקערה עם הביצים, המלח והפלפל.
+      en: Chop the scallion and whisk it in a bowl with the eggs, salt and pepper.
+    equipment: [cutting-board, knife, bowl, fork]
+  - id: 2
+    text:
+      he: ממיסים את החמאה במחבת על אש בינונית.
+      en: Melt the butter in a pan over medium heat.
+    equipment: [pan]
+  - id: 3
+    text:
+      he: יוצקים את הביצים, מטים את המחבת כדי שיתפזרו, ומבשלים עד שהשוליים מתייצבים.
+      en: Pour in the eggs, tilt the pan so they spread, and cook until the edges set.
+    timer: { duration_sec: 120 }
+    equipment: [pan]
+  - id: 4
+    text:
+      he: מפזרים את הגבינה על חצי מהחביתה, מקפלים בעזרת מרית ומבשלים עוד דקה.
+      en: Sprinkle the cheese over half of the omelette, fold it with a spatula and cook one more minute.
+    timer: { duration_sec: 60 }
+    equipment: [spatula]

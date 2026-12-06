@@ -1,0 +1,64 @@
+id: majadra
+status: published
+title:
+  he: מג'דרה
+  en: Mujadara (rice and lentils)
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 10
+  cook_min: 45
+  total_min: 55
+effort: elaborate
+tags: [vegan, vegetarian, gluten-free, kosher, parve]
+allergens: []
+servings: 4
+ingredients:
+  - { ref: brown-lentils, amount: 200, unit: g }
+  - { ref: white-rice, amount: 200, unit: g }
+  - { ref: onion, amount: 3, unit: piece }
+  - { ref: vegetable-oil, amount: 60, unit: ml }
+  - { ref: cumin, amount: 3, unit: g }
+  - { ref: salt, amount: 7, unit: g }
+  - { ref: black-pepper, amount: 1, unit: g }
+  - { ref: water, amount: 1450, unit: ml, note: { he: 1 ליטר לעדשים ועוד 450 מ"ל לאורז, en: 1 liter for the lentils plus 450 ml for the rice } }
+steps:
+  - id: 1
+    text:
+      he: פורסים את הבצלים לחצאי טבעות דקים.
+      en: Slice the onions into thin half-rings.
+    equipment: [cutting-board, knife]
+  - id: 2
+    text:
+      he: שוטפים את העדשים, מבשלים אותן בסיר עם ליטר מים 15 דקות ומסננים.
+      en: Rinse the lentils, cook them in a pot with 1 liter of water for 15 minutes, then drain.
+    timer: { duration_sec: 900 }
+    equipment: [pot, sieve]
+  - id: 3
+    text:
+      he: במקביל מטגנים את הבצל בשמן במחבת על אש בינונית, ומערבבים מדי פעם עד שהוא חום כהה, בערך 20 דקות.
+      en: At the same time, fry the onions in the oil in a pan over medium heat, stirring now and then, until deep brown, about 20 minutes.
+    timer: { duration_sec: 1200 }
+    equipment: [pan, wooden-spoon]
+  - id: 4
+    text:
+      he: שוטפים את האורז. בסיר מערבבים חצי מהבצל עם השמן שלו, את האורז, העדשים, הכמון, המלח והפלפל.
+      en: Rinse the rice. In the pot, mix half the onions with their oil, the rice, the lentils, the cumin, salt and pepper.
+    equipment: [pot]
+  - id: 5
+    text:
+      he: מוסיפים 450 מ"ל מים רותחים, מביאים לרתיחה, מכסים ומבשלים על אש קטנה 18 דקות.
+      en: Add 450 ml of boiling water, bring to a boil, cover and cook over low heat for 18 minutes.
+    timer: { duration_sec: 1080 }
+  - id: 6
+    text:
+      he: מכבים את האש ומשאירים מכוסה עשר דקות.
+      en: Turn off the heat and leave covered for ten minutes.
+    timer: { duration_sec: 600 }
+  - id: 7
+    text:
+      he: מפוררים במזלג ומגישים עם שאר הבצל המטוגן מעל.
+      en: Fluff with a fork and serve with the rest of the fried onions on top.
+    equipment: [fork]

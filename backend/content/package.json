@@ -1,0 +1,20 @@
+{
+  "name": "@courty/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs",
+    "lint": "node scripts/build.mjs && tsc -p tsconfig.json",
+    "test": "node scripts/build.mjs && vitest run"
+  },
+  "dependencies": {
+    "@courty/core": "workspace:*",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.0"
+  }
+}

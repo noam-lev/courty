@@ -1,0 +1,57 @@
+id: chicken-breast-pan
+status: published
+title:
+  he: חזה עוף במחבת
+  en: Pan-fried chicken breast
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 5
+  cook_min: 15
+  total_min: 20
+effort: medium
+tags: [gluten-free, kosher, meat, high-protein]
+allergens: []
+servings: 2
+ingredients:
+  - { ref: chicken-breast, amount: 400, unit: g }
+  - { ref: olive-oil, amount: 15, unit: ml }
+  - { ref: paprika, amount: 3, unit: g }
+  - { ref: salt, amount: 3, unit: g }
+  - { ref: black-pepper, amount: 1, unit: g }
+  - { ref: lemon, amount: 0.5, unit: piece }
+steps:
+  - id: 1
+    text:
+      he: אם החזה עבה, פורסים אותו לרוחב לשתי פרוסות דקות, בעובי של סנטימטר וחצי בערך.
+      en: If the breast is thick, slice it horizontally into two thin pieces, about 1.5 cm thick.
+    equipment: [cutting-board, knife]
+  - id: 2
+    text:
+      he: מורחים את העוף בשמן ומתבלים במלח, פלפל ופפריקה משני הצדדים.
+      en: Rub the chicken with the oil and season both sides with salt, pepper and paprika.
+  - id: 3
+    text:
+      he: מחממים מחבת על אש בינונית-גבוהה שתי דקות.
+      en: Heat a pan over medium-high heat for two minutes.
+    timer: { duration_sec: 120 }
+    equipment: [pan]
+  - id: 4
+    text:
+      he: מניחים את העוף ומטגנים חמש דקות בלי להזיז.
+      en: Lay the chicken in the pan and cook for five minutes without moving it.
+    timer: { duration_sec: 300 }
+  - id: 5
+    text:
+      he: הופכים ומטגנים עוד ארבע דקות, עד שהעוף לבן לגמרי בפנים.
+      en: Flip and cook four more minutes, until the chicken is white all the way through.
+    timer: { duration_sec: 240 }
+    equipment: [spatula]
+  - id: 6
+    text:
+      he: מעבירים לקרש, נותנים לנוח שלוש דקות, סוחטים מעל לימון ופורסים.
+      en: Move to the board, let it rest for three minutes, squeeze the lemon over it and slice.
+    timer: { duration_sec: 180 }
+    equipment: [cutting-board, knife]

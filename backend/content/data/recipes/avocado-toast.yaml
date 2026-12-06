@@ -1,0 +1,45 @@
+id: avocado-toast
+status: published
+title:
+  he: טוסט אבוקדו
+  en: Avocado toast
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 5
+  cook_min: 3
+  total_min: 8
+effort: quick
+tags: [vegan, vegetarian, kosher, parve]
+allergens: [gluten]
+servings: 1
+ingredients:
+  - { ref: bread-slice, amount: 2, unit: piece }
+  - { ref: avocado, amount: 1, unit: piece }
+  - { ref: lemon, amount: 0.25, unit: piece }
+  - { ref: olive-oil, amount: 5, unit: ml }
+  - { ref: salt, amount: 1, unit: g }
+  - { ref: black-pepper, amount: 0.5, unit: g }
+steps:
+  - id: 1
+    text:
+      he: שמים את פרוסות הלחם בטוסטר.
+      en: Put the bread slices in the toaster.
+    equipment: [toaster]
+  - id: 2
+    text:
+      he: חוצים את האבוקדו, מוציאים את הגלעין וגורפים את הבשר לקערה.
+      en: Halve the avocado, remove the pit and scoop the flesh into a bowl.
+    equipment: [knife, bowl]
+  - id: 3
+    text:
+      he: מועכים במזלג עם מיץ הלימון והמלח.
+      en: Mash with a fork together with the lemon juice and salt.
+    equipment: [fork]
+  - id: 4
+    text:
+      he: מורחים על הטוסט, מזלפים שמן זית ומפזרים פלפל שחור.
+      en: Spread on the toast, drizzle with olive oil and sprinkle with black pepper.
+    equipment: [plate]

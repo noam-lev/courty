@@ -1,0 +1,62 @@
+id: pasta-tomato-sauce
+status: published
+title:
+  he: פסטה ברוטב עגבניות
+  en: Pasta with tomato sauce
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 5
+  cook_min: 20
+  total_min: 25
+effort: medium
+tags: [vegan, vegetarian, kosher, parve]
+allergens: [gluten]
+servings: 3
+ingredients:
+  - { ref: water, amount: 2000, unit: ml, note: { he: לבישול הפסטה, en: for cooking the pasta } }
+  - { ref: salt, amount: 15, unit: g, note: { he: רובו למי הבישול, en: mostly for the pasta water } }
+  - { ref: penne, amount: 250, unit: g, substitutes: [spaghetti] }
+  - { ref: olive-oil, amount: 20, unit: ml }
+  - { ref: garlic-clove, amount: 3, unit: piece }
+  - { ref: crushed-tomatoes, amount: 400, unit: g }
+  - { ref: sugar, amount: 3, unit: g }
+  - { ref: dried-oregano, amount: 1, unit: g }
+steps:
+  - id: 1
+    text:
+      he: מביאים לרתיחה סיר גדול עם המים ורוב המלח.
+      en: Bring a large pot of water to a boil with most of the salt.
+    equipment: [pot]
+  - id: 2
+    text:
+      he: בינתיים פורסים דק את השום.
+      en: Meanwhile, thinly slice the garlic.
+    equipment: [cutting-board, knife]
+  - id: 3
+    text:
+      he: מחממים את השמן במחבת על אש בינונית ומטגנים את השום דקה, בלי שישחים.
+      en: Heat the oil in a pan over medium heat and fry the garlic for a minute without letting it brown.
+    equipment: [pan, wooden-spoon]
+  - id: 4
+    text:
+      he: מוסיפים את העגבניות, הסוכר, האורגנו וקורט מלח, ומבשלים על אש קטנה 12 דקות.
+      en: Add the tomatoes, sugar, oregano and a pinch of salt, and simmer for 12 minutes.
+    timer: { duration_sec: 720 }
+  - id: 5
+    text:
+      he: במקביל מבשלים את הפסטה במים הרותחים לפי הזמן שעל האריזה, בערך עשר דקות.
+      en: At the same time, cook the pasta in the boiling water for the time on the package, about ten minutes.
+    timer: { duration_sec: 600 }
+    equipment: [pot]
+  - id: 6
+    text:
+      he: שומרים חצי כוס ממי הבישול ומסננים את הפסטה.
+      en: Save half a cup of the cooking water and drain the pasta.
+    equipment: [sieve]
+  - id: 7
+    text:
+      he: מערבבים את הפסטה עם הרוטב. אם הוא סמיך מדי, מוסיפים מעט ממי הבישול.
+      en: Toss the pasta with the sauce. If it is too thick, add a little of the cooking water.

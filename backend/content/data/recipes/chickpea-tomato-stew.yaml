@@ -1,0 +1,54 @@
+id: chickpea-tomato-stew
+status: published
+title:
+  he: תבשיל גרגרי חומוס ועגבניות
+  en: Chickpea and tomato stew
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 5
+  cook_min: 22
+  total_min: 27
+effort: medium
+tags: [vegan, vegetarian, gluten-free, kosher, parve, one-pan]
+allergens: []
+servings: 3
+ingredients:
+  - { ref: olive-oil, amount: 30, unit: ml }
+  - { ref: onion, amount: 1, unit: piece }
+  - { ref: garlic-clove, amount: 2, unit: piece }
+  - { ref: cumin, amount: 3, unit: g }
+  - { ref: paprika, amount: 3, unit: g }
+  - { ref: turmeric, amount: 1, unit: g }
+  - { ref: crushed-tomatoes, amount: 400, unit: g }
+  - { ref: canned-chickpeas, amount: 480, unit: g, note: { he: "שתי קופסאות, משקל מסונן", en: "two cans, drained weight" } }
+  - { ref: water, amount: 100, unit: ml }
+  - { ref: salt, amount: 4, unit: g }
+  - { ref: parsley, amount: 10, unit: g }
+steps:
+  - id: 1
+    text:
+      he: קוצצים את הבצל והשום ומסננים את גרגרי החומוס.
+      en: Chop the onion and garlic and drain the chickpeas.
+    equipment: [cutting-board, knife, sieve]
+  - id: 2
+    text:
+      he: מחממים את השמן בסיר רחב על אש בינונית ומזהיבים את הבצל חמש דקות.
+      en: Heat the oil in a wide pot over medium heat and sauté the onion for five minutes.
+    timer: { duration_sec: 300 }
+    equipment: [pot, wooden-spoon]
+  - id: 3
+    text:
+      he: מוסיפים את השום, הכמון, הפפריקה והכורכום ומערבבים דקה.
+      en: Add the garlic, cumin, paprika and turmeric and stir for a minute.
+  - id: 4
+    text:
+      he: מוסיפים את העגבניות, גרגרי החומוס, המים והמלח, ומבשלים על אש קטנה 15 דקות. מערבבים מדי פעם.
+      en: Add the tomatoes, chickpeas, water and salt, and simmer for 15 minutes, stirring now and then.
+    timer: { duration_sec: 900 }
+  - id: 5
+    text:
+      he: מפזרים פטרוזיליה קצוצה ומגישים עם אורז או פיתה.
+      en: Sprinkle with chopped parsley and serve with rice or pita.

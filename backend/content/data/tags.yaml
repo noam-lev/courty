@@ -1,0 +1,44 @@
+# Recipe tags (SPEC.md 7.5). New tags are added here, not in code.
+# derived: true  -> computed from the ingredients; the recipe must declare exactly what the ingredients give.
+# derived: false -> set by hand on the recipe.
+- id: vegan
+  kind: diet
+  derived: true
+  names: { he: טבעוני, en: Vegan }
+- id: vegetarian
+  kind: diet
+  derived: true
+  names: { he: צמחוני, en: Vegetarian }
+- id: gluten-free
+  kind: diet
+  derived: true
+  names: { he: ללא גלוטן, en: Gluten-free }
+# Kosher is its own filter. Meat / dairy / parve is a separate group (kind: meat-dairy), also its own filter.
+- id: kosher
+  kind: kosher
+  derived: true
+  names: { he: כשר, en: Kosher }
+- id: dairy
+  kind: meat-dairy
+  derived: true
+  names: { he: חלבי, en: Dairy }
+- id: meat
+  kind: meat-dairy
+  derived: true
+  names: { he: בשרי, en: Meat }
+- id: parve
+  kind: meat-dairy
+  derived: true
+  names: { he: פרווה, en: Parve }
+- id: high-protein
+  kind: nutrition
+  derived: false
+  names: { he: עשיר בחלבון, en: High protein }
+- id: no-cook
+  kind: style
+  derived: false
+  names: { he: בלי בישול, en: No cooking }
+- id: one-pan
+  kind: style
+  derived: false
+  names: { he: כלי אחד, en: One pan }
