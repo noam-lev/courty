@@ -94,7 +94,7 @@ Cross-side changes: if your work needs a change on the other side (for example a
 
 ## For AI assistants
 
-- Read SPEC.md sections relevant to the task, and the newest entries in docs/AGENT_LOG.md, before writing code.
+- Read SPEC.md sections relevant to the task, the newest entries in docs/AGENT_LOG.md, and [docs/TASKS.md](docs/TASKS.md) before writing code. Work only on tasks marked `Ready` for your side; if none is assigned, ask your developer.
 - Add your entry to docs/AGENT_LOG.md in every PR into `dev`.
 - Stay inside your developer's side unless the task says otherwise; flag cross-side needs instead of silently editing.
 - Don't promote a **[הצעה]** to decided on your own. Ask, or note it in the PR.

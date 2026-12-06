@@ -55,3 +55,10 @@ describe("in-memory repository", () => {
     expect(await draftRepo.listForCard(sampleCards[1]!)).toEqual([]);
   });
 });
+
+describe("getIngredients", () => {
+  it("returns the known ingredients in one call and skips unknown ids", async () => {
+    const repo = createInMemoryRecipeRepository(sampleRecipes, sampleIngredients);
+    expect((await repo.getIngredients(["eggs", "nope", "tomato"])).map((i) => i.id).sort()).toEqual(["eggs", "tomato"]);
+  });
+});

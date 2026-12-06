@@ -1,0 +1,14 @@
+{
+  "name": "@courty/adapters-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@courty/core": "workspace:*"
+  }
+}
