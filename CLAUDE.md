@@ -1,0 +1,81 @@
+# CLAUDE.md: shared rules for courty
+
+This file is read by both developers' AI assistants (and by the developers). Keep it short and keep it true.
+The source of truth for product and architecture is [SPEC.md](SPEC.md) (Hebrew). If this file and SPEC.md disagree, SPEC.md wins, and fix this file in the same PR.
+
+## What courty is
+
+Courty (קורטי) is a recipe app for people who don't cook much or don't have time. The promise: "tell me what to do now, and only that". A feature that does not serve this promise is rejected.
+
+- One codebase for web, iOS and Android: Expo + React Native + TypeScript, with react-native-web. Web + PWA ship first (v1), native stores later (v2).
+- Bilingual from day one: Hebrew (RTL) and English.
+- The AI assistant is Courtney (קורטני). In v1 it is an internal tool for importing and tagging recipes only.
+
+Status labels used in SPEC.md: **[הוחלט]** decided, **[הצעה]** proposal, **[פתוח]** open. Do not treat a proposal as decided. Today Expo Router, i18next, Supabase and EAS are proposals.
+
+## Repository layout (monorepo, per SPEC.md §4.2)
+
+```
+apps/app/              Expo app: web + iOS + Android (screens, components, features/*)
+packages/core/         Recipe model, units, scaling, filters, validation. Pure TS. Also core/ports
+packages/content/      Recipes as files (YAML/JSON), illustrations, ingredient dictionary
+packages/i18n/         UI strings in he + en (JSON, one key per string)
+packages/ui-tokens/    Colors, spacing, fonts
+packages/adapters-*/   Platform implementations of ports (Supabase, notifications, ...)
+tools/importer/        Recipe import (paste, URL, screenshot, video) -> draft in the template
+tools/validate/        Validates every recipe in packages/content
+```
+
+None of this exists yet; create folders as the work needs them. Package manager and workspace tool are not decided yet (guess: pnpm workspaces). Agree on it in a PR before adding the first package.
+
+## Hard rules
+
+1. **Layers point down only.** UI -> Features -> Core + Ports. `packages/core` never imports React, React Native, Expo, Supabase or any other layer.
+2. **Platform-specific code only behind a Port** (`RecipeRepository`, `UserRepository`, `Notifier`, `ShareIntake`, `ScreenAwake`, `Storage`, `RecipeAssistant`, `Analytics`). Adapters are injected at runtime. A new platform means new adapters, not changes in core or features.
+3. **No hardcoded UI text.** Every user-facing string goes through `packages/i18n`. Never write Hebrew or English literals in a component. A lint rule will enforce this.
+4. **RTL-safe styling.** Use logical values (`start`/`end`, `marginStart`, ...), never `left`/`right`.
+5. **The recipe template is the contract** (SPEC.md §6). Manual, URL, TikTok or AI-generated recipes all end up in the same structure:
+   - every text field is `{he, en}`; a missing language falls back and is flagged;
+   - `ingredients[].ref` points to an ingredient record, never free text;
+   - amounts are stored in one internal metric unit (g, ml, piece); display converts;
+   - `tags`/`allergens` are computed from ingredients and confirmed by hand; contradictions are errors.
+6. **Timers store the end time**, not the remaining time.
+7. **Content is data.** A new recipe is a new file in `packages/content`, not a code change. No recipe enters the catalog without human approval. Never store the original source (video, image, full text); store the rewritten template, a source link and the creator credit.
+8. **Simple first.** No new layers, services, caches or databases without a proven need.
+9. **No secrets in code.** Environment variables only; `.env` is gitignored (`.env.example` is allowed).
+10. **Naming:** code and identifiers in English. Code comments in English or Hebrew.
+11. **Allergen info is guidance only** and always shown with the disclaimer.
+
+## Tests
+
+- `packages/core` has unit tests, especially units, conversions and scaling, where bugs are silent.
+- `tools/validate` runs on every recipe before merge.
+- Every PR must pass CI (`.github/workflows/ci.yml`: lint + test). CI skips steps that don't exist yet, so add `lint` and `test` scripts as soon as there is code.
+
+## Who owns what
+
+Two developers, each on a separate part. Ownership is enforced through `.github/CODEOWNERS`.
+
+| Side | Paths | Owner |
+|---|---|---|
+| Backend / logic / content | `packages/core`, `packages/content`, `packages/adapters-*` (guess), `tools/` | noam-lev |
+| Frontend / UI | `apps/app`, `packages/ui-tokens`, `packages/i18n` | the frontend collaborator (TODO: GitHub login) |
+
+Shared files (`CLAUDE.md`, `SPEC.md`, root config, CI) need review from both.
+
+Cross-side changes: if your work needs a change on the other side (for example a new Port or a change to the recipe type that the UI consumes), open a small PR for the interface first and let the owner review it, rather than editing their code inside a feature PR.
+
+## Branches and PRs
+
+- `dev` is the default and integration branch. `main` is the stable branch.
+- Flow: `feature/<short-name>` (or `fix/...`) branched from `dev` -> PR into `dev` -> after review and green CI, merge. `dev` -> `main` by PR when a stable point is reached.
+- No direct pushes to `dev` or `main`. Every PR needs 1 approving review from the other developer.
+- Keep PRs small and on one side when possible. Describe what changed, why, and how it was tested.
+- A new decision goes into SPEC.md §13 (decision log) with a date, in the same PR. Don't leave decisions only in chat.
+
+## For AI assistants
+
+- Read SPEC.md sections relevant to the task before writing code.
+- Stay inside your developer's side unless the task says otherwise; flag cross-side needs instead of silently editing.
+- Don't promote a **[הצעה]** to decided on your own. Ask, or note it in the PR.
+- Don't add dependencies casually; mention every new dependency in the PR description.

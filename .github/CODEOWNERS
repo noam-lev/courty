@@ -1,0 +1,19 @@
+# Code owners for courty. Later lines win over earlier ones.
+# Reviewers listed here are requested automatically on PRs that touch these paths.
+
+# Shared files: both developers.
+# TODO: add the frontend collaborator's GitHub login next to noam-lev below.
+*                       @noam-lev
+
+# Backend / logic / content side (noam-lev)
+/packages/core/         @noam-lev
+/packages/content/      @noam-lev
+/packages/adapters-*/   @noam-lev
+/tools/                 @noam-lev
+
+# Frontend / UI side
+# TODO: replace @noam-lev with the frontend collaborator's login (e.g. @their-login)
+# once they are added as a collaborator. Until then these fall back to noam-lev.
+/apps/app/              @noam-lev
+/packages/ui-tokens/    @noam-lev
+/packages/i18n/         @noam-lev
