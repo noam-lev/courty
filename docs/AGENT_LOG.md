@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Design language and UI tokens · PR #TBD
+## 2026-12-06 · Design language and UI tokens · [PR #7](https://github.com/noam-lev/courty/pull/7)
 - **By:** Shoham717 (Claude Code)
 - **What:** courty's design language, chosen by shoham: palette "cinnamon and sage" in light and dark, Varela Round, very rounded shapes, Twemoji illustrations, home screen by time of day with swipeable cards, cooking mode as step cards.
 - **Added/changed:** `frontend/ui-tokens/` (new `@courty/ui-tokens` package: `src/index.ts`, `DESIGN.md`), `pnpm-lock.yaml`.
