@@ -1,0 +1,59 @@
+id: chicken-thighs-potatoes
+status: published
+title:
+  he: ירכי עוף ותפוחי אדמה בתנור
+  en: Oven-baked chicken thighs and potatoes
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 15
+  cook_min: 50
+  total_min: 65
+effort: elaborate
+tags: [gluten-free, kosher, meat, high-protein, one-pan, dinner]
+allergens: []
+servings: 4
+image: twemoji:1f954
+ingredients:
+  - { ref: chicken-thigh, amount: 1000, unit: g, note: { he: עם עור ועצם, en: skin-on, bone-in } }
+  - { ref: potato, amount: 6, unit: piece }
+  - { ref: onion, amount: 2, unit: piece }
+  - { ref: garlic-clove, amount: 6, unit: piece }
+  - { ref: olive-oil, amount: 45, unit: ml }
+  - { ref: paprika, amount: 6, unit: g }
+  - { ref: dried-oregano, amount: 2, unit: g }
+  - { ref: salt, amount: 8, unit: g }
+  - { ref: black-pepper, amount: 2, unit: g }
+steps:
+  - id: 1
+    text:
+      he: מחממים תנור ל-200 מעלות.
+      en: Preheat the oven to 200°C (400°F).
+    equipment: [oven]
+  - id: 2
+    text:
+      he: חותכים את תפוחי האדמה לפלחים ואת הבצל לרבעים. משאירים את שיני השום שלמות.
+      en: Cut the potatoes into wedges and the onions into quarters. Leave the garlic cloves whole.
+    equipment: [cutting-board, knife]
+  - id: 3
+    text:
+      he: בתבנית מערבבים את תפוחי האדמה, הבצל והשום עם חצי מהשמן וחצי מהתבלינים.
+      en: In the baking dish, toss the potatoes, onions and garlic with half the oil and half the spices.
+    equipment: [baking-dish]
+  - id: 4
+    text:
+      he: משפשפים את העוף בשאר השמן והתבלינים ומניחים מעל הירקות, העור כלפי מעלה.
+      en: Rub the chicken with the rest of the oil and spices and lay it on top of the vegetables, skin side up.
+  - id: 5
+    text:
+      he: אופים בלי כיסוי 50 דקות, עד שהעור זהוב ותפוחי האדמה רכים.
+      en: Bake uncovered for 50 minutes, until the skin is golden and the potatoes are soft.
+    timer: { duration_sec: 3000 }
+    equipment: [oven]
+  - id: 6
+    text:
+      he: מוציאים מהתנור ונותנים לנוח חמש דקות לפני ההגשה.
+      en: Take out of the oven and let it rest for five minutes before serving.
+    timer: { duration_sec: 300 }

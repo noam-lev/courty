@@ -1,0 +1,14 @@
+# Ingredient records (SPEC.md 6.2). Amounts in recipes use g, ml or piece.
+# density_g_per_ml is approximate, for converting weight and cups/spoons (SPEC 7.4). Values marked "guess" need checking.
+# tags: only the derived tags (vegan, vegetarian, gluten-free, and kosher, plus exactly one of dairy, meat, parve).
+- { id: egg, names: { he: ביצה, en: egg }, category: eggs, tags: [vegetarian, gluten-free, kosher, parve], allergens: [eggs] }
+- { id: butter, names: { he: חמאה, en: butter }, category: dairy, density_g_per_ml: 0.96,
+    tags: [vegetarian, gluten-free, kosher, dairy], allergens: [milk],
+    substitutes: [{ ref: olive-oil, ratio: 0.8, note: { he: לטעם פחות עשיר, en: less rich flavor }, tags_allowed_for: [vegan, parve] }] }
+- { id: milk, names: { he: חלב, en: milk }, category: dairy, density_g_per_ml: 1.03, tags: [vegetarian, gluten-free, kosher, dairy], allergens: [milk] }
+- { id: natural-yogurt, names: { he: יוגורט טבעי, en: plain yogurt }, category: dairy, density_g_per_ml: 1.03,
+    tags: [vegetarian, gluten-free, kosher, dairy], allergens: [milk] }
+- { id: grated-yellow-cheese, names: { he: גבינה צהובה מגוררת, en: grated yellow cheese }, category: dairy, density_g_per_ml: 0.4,
+    tags: [vegetarian, gluten-free, kosher, dairy], allergens: [milk] } # density: guess
+- { id: parmesan, names: { he: פרמזן, en: parmesan }, category: dairy, density_g_per_ml: 0.4,
+    tags: [vegetarian, gluten-free, kosher, dairy], allergens: [milk] } # guess: traditional parmesan uses animal rennet, so not strictly vegetarian

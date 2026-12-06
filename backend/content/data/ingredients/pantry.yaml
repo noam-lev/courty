@@ -1,0 +1,30 @@
+# Ingredient records (SPEC.md 6.2). Amounts in recipes use g, ml or piece.
+# density_g_per_ml is approximate, for converting weight and cups/spoons (SPEC 7.4). Values marked "guess" need checking.
+# tags: only the derived tags (vegan, vegetarian, gluten-free, and kosher, plus exactly one of dairy, meat, parve).
+# Oils, spices, sauces and canned goods.
+- { id: olive-oil, names: { he: שמן זית, en: olive oil }, category: oils, density_g_per_ml: 0.92, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: vegetable-oil, names: { he: שמן צמחי, en: vegetable oil }, category: oils, density_g_per_ml: 0.92, tags: [vegan, vegetarian, gluten-free, kosher, parve],
+    substitutes: [{ ref: olive-oil, ratio: 1 }] }
+- { id: salt, names: { he: מלח, en: salt }, category: spices, density_g_per_ml: 1.2, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: black-pepper, names: { he: פלפל שחור, en: black pepper }, category: spices, density_g_per_ml: 0.5, tags: [vegan, vegetarian, gluten-free, kosher, parve] } # density: guess
+- { id: cumin, names: { he: כמון, en: cumin }, category: spices, density_g_per_ml: 0.45, tags: [vegan, vegetarian, gluten-free, kosher, parve] } # density: guess
+- { id: paprika, names: { he: פפריקה מתוקה, en: sweet paprika }, category: spices, density_g_per_ml: 0.45, tags: [vegan, vegetarian, gluten-free, kosher, parve] } # density: guess
+- { id: turmeric, names: { he: כורכום, en: turmeric }, category: spices, density_g_per_ml: 0.5, tags: [vegan, vegetarian, gluten-free, kosher, parve] } # density: guess
+- { id: dried-oregano, names: { he: אורגנו מיובש, en: dried oregano }, category: spices, density_g_per_ml: 0.2, tags: [vegan, vegetarian, gluten-free, kosher, parve] } # density: guess
+- { id: sugar, names: { he: סוכר, en: sugar }, category: baking, density_g_per_ml: 0.85, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: honey, names: { he: דבש, en: honey }, category: sweeteners, density_g_per_ml: 1.42,
+    tags: [vegetarian, gluten-free, kosher, parve],
+    substitutes: [{ ref: sugar, ratio: 1, note: { he: "מתאים לערבוב, פחות לזילוף", en: "fine for mixing, less for drizzling" }, tags_allowed_for: [vegan] }] }
+- { id: water, names: { he: מים, en: water }, category: basics, density_g_per_ml: 1.0, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: tomato-paste, names: { he: רסק עגבניות, en: tomato paste }, category: canned, density_g_per_ml: 1.1, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: crushed-tomatoes, names: { he: עגבניות מרוסקות, en: crushed tomatoes }, category: canned, density_g_per_ml: 1.05, tags: [vegan, vegetarian, gluten-free, kosher, parve],
+    substitutes: [{ ref: tomato, ratio: 1, note: { he: עגבניות טריות מגוררות, en: fresh grated tomatoes }, tags_allowed_for: [] }] }
+- { id: canned-chickpeas, names: { he: גרגרי חומוס בשימורים, en: canned chickpeas }, category: canned, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: canned-tuna, names: { he: טונה בשימורים, en: canned tuna }, category: fish,
+    tags: [gluten-free, kosher, parve], allergens: [fish] }
+- { id: soy-sauce, names: { he: רוטב סויה, en: soy sauce }, category: sauces, density_g_per_ml: 1.15,
+    tags: [vegan, vegetarian, kosher, parve], allergens: [soy, gluten] } # most soy sauce has wheat; tamari is gluten-free
+- { id: dijon-mustard, names: { he: חרדל דיז'ון, en: Dijon mustard }, category: sauces, density_g_per_ml: 1.0, tags: [vegan, vegetarian, gluten-free, kosher, parve], allergens: [mustard] }
+- { id: mayonnaise, names: { he: מיונז, en: mayonnaise }, category: sauces, density_g_per_ml: 0.91,
+    tags: [vegetarian, gluten-free, kosher, parve], allergens: [eggs] }
+- { id: hummus, names: { he: חומוס מוכן, en: ready-made hummus }, category: spreads, density_g_per_ml: 1.0, tags: [vegan, vegetarian, gluten-free, kosher, parve], allergens: [sesame] } # store-bought, contains tahini

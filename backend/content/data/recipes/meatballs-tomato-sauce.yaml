@@ -1,0 +1,68 @@
+id: meatballs-tomato-sauce
+status: published
+title:
+  he: קציצות בשר ברוטב עגבניות
+  en: Meatballs in tomato sauce
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 20
+  cook_min: 35
+  total_min: 55
+effort: elaborate
+tags: [kosher, meat, high-protein, dinner]
+allergens: [eggs, gluten]
+servings: 4
+image: twemoji:1f356
+ingredients:
+  - { ref: ground-beef, amount: 500, unit: g }
+  - { ref: onion, amount: 1, unit: piece }
+  - { ref: garlic-clove, amount: 3, unit: piece }
+  - { ref: egg, amount: 1, unit: piece }
+  - { ref: breadcrumbs, amount: 40, unit: g }
+  - { ref: parsley, amount: 15, unit: g }
+  - { ref: cumin, amount: 2, unit: g }
+  - { ref: salt, amount: 7, unit: g }
+  - { ref: black-pepper, amount: 1, unit: g }
+  - { ref: olive-oil, amount: 30, unit: ml }
+  - { ref: crushed-tomatoes, amount: 800, unit: g }
+  - { ref: tomato-paste, amount: 30, unit: g }
+  - { ref: paprika, amount: 3, unit: g }
+  - { ref: sugar, amount: 5, unit: g }
+  - { ref: water, amount: 200, unit: ml }
+steps:
+  - id: 1
+    text:
+      he: מגררים את הבצל, וקוצצים את השום ואת הפטרוזיליה.
+      en: Grate the onion, and chop the garlic and the parsley.
+    equipment: [grater, cutting-board, knife]
+  - id: 2
+    text:
+      he: בקערה מערבבים בידיים את הבשר, חצי מהבצל, הביצה, פירורי הלחם, הפטרוזיליה, הכמון, הפלפל ושני שלישים מהמלח. לא לערבב יותר מדי.
+      en: In a bowl, mix by hand the beef, half the onion, the egg, breadcrumbs, parsley, cumin, pepper and two thirds of the salt. Don't overmix.
+    equipment: [bowl]
+  - id: 3
+    text:
+      he: יוצרים בידיים רטובות כ-16 כדורים בגודל של אגוז מלך.
+      en: With wet hands, shape about 16 balls the size of a walnut.
+  - id: 4
+    text:
+      he: מחממים את השמן בסיר רחב ומזהיבים את שאר הבצל והשום שלוש דקות.
+      en: Heat the oil in a wide pot and sauté the rest of the onion and the garlic for three minutes.
+    timer: { duration_sec: 180 }
+    equipment: [pot, wooden-spoon]
+  - id: 5
+    text:
+      he: מוסיפים את העגבניות, הרסק, המים, הפפריקה, הסוכר ושאר המלח, ומביאים לרתיחה.
+      en: Add the tomatoes, tomato paste, water, paprika, sugar and the rest of the salt, and bring to a boil.
+  - id: 6
+    text:
+      he: מכניסים את הקציצות בעדינות בשכבה אחת, מכסים ומבשלים על אש קטנה 30 דקות. באמצע מנערים את הסיר בלי לערבב.
+      en: Gently lay the meatballs in one layer, cover and simmer for 30 minutes. Halfway through, shake the pot instead of stirring.
+    timer: { duration_sec: 1800 }
+  - id: 7
+    text:
+      he: מגישים עם אורז או לחם.
+      en: Serve with rice or bread.

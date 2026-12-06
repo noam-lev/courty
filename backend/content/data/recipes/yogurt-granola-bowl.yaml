@@ -1,0 +1,38 @@
+id: yogurt-granola-bowl
+status: published
+title:
+  he: יוגורט עם גרנולה, בננה ודבש
+  en: Yogurt with granola, banana and honey
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 5
+  cook_min: 0
+  total_min: 5
+effort: quick
+tags: [vegetarian, kosher, dairy, no-cook, breakfast]
+allergens: [milk, gluten, tree-nuts]
+servings: 1
+image: twemoji:1f963
+ingredients:
+  - { ref: natural-yogurt, amount: 200, unit: g }
+  - { ref: banana, amount: 1, unit: piece }
+  - { ref: granola, amount: 40, unit: g }
+  - { ref: honey, amount: 10, unit: g }
+steps:
+  - id: 1
+    text:
+      he: מעבירים את היוגורט לקערה.
+      en: Spoon the yogurt into a bowl.
+    equipment: [bowl]
+  - id: 2
+    text:
+      he: פורסים את הבננה ומניחים מעל.
+      en: Slice the banana and lay it on top.
+    equipment: [knife]
+  - id: 3
+    text:
+      he: מפזרים את הגרנולה ומזלפים את הדבש.
+      en: Sprinkle with the granola and drizzle with the honey.

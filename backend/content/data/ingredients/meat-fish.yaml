@@ -1,0 +1,7 @@
+# Ingredient records (SPEC.md 6.2). Amounts in recipes use g, ml or piece.
+# density_g_per_ml is approximate, for converting weight and cups/spoons (SPEC 7.4). Values marked "guess" need checking.
+# tags: only the derived tags (vegan, vegetarian, gluten-free, and kosher, plus exactly one of dairy, meat, parve).
+- { id: chicken-breast, names: { he: חזה עוף, en: chicken breast }, category: meat, tags: [gluten-free, kosher, meat] }
+- { id: chicken-thigh, names: { he: ירכי עוף, en: chicken thighs }, category: meat, tags: [gluten-free, kosher, meat] }
+- { id: ground-beef, names: { he: בשר בקר טחון, en: ground beef }, category: meat, tags: [gluten-free, kosher, meat] }
+- { id: salmon-fillet, names: { he: פילה סלמון, en: salmon fillet }, category: fish, tags: [gluten-free, kosher, parve], allergens: [fish] }

@@ -1,0 +1,64 @@
+id: red-lentil-soup
+status: published
+title:
+  he: מרק עדשים כתומות
+  en: Red lentil soup
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 10
+  cook_min: 35
+  total_min: 45
+effort: elaborate
+tags: [vegan, vegetarian, gluten-free, kosher, parve, one-pan, lunch, dinner]
+allergens: []
+servings: 4
+image: twemoji:1f35c
+ingredients:
+  - { ref: red-lentils, amount: 250, unit: g }
+  - { ref: onion, amount: 1, unit: piece }
+  - { ref: carrot, amount: 2, unit: piece }
+  - { ref: garlic-clove, amount: 2, unit: piece }
+  - { ref: olive-oil, amount: 30, unit: ml }
+  - { ref: cumin, amount: 4, unit: g }
+  - { ref: turmeric, amount: 2, unit: g }
+  - { ref: water, amount: 1500, unit: ml }
+  - { ref: salt, amount: 6, unit: g }
+  - { ref: lemon, amount: 1, unit: piece }
+steps:
+  - id: 1
+    text:
+      he: קוצצים את הבצל, הגזר והשום.
+      en: Chop the onion, the carrots and the garlic.
+    equipment: [cutting-board, knife]
+  - id: 2
+    text:
+      he: שוטפים את העדשים במסננת תחת מים זורמים.
+      en: Rinse the lentils in a sieve under running water.
+    equipment: [sieve]
+  - id: 3
+    text:
+      he: מחממים את השמן בסיר על אש בינונית ומזהיבים את הבצל והגזר חמש דקות.
+      en: Heat the oil in a pot over medium heat and sauté the onion and carrots for five minutes.
+    timer: { duration_sec: 300 }
+    equipment: [pot, wooden-spoon]
+  - id: 4
+    text:
+      he: מוסיפים את השום, הכמון והכורכום ומערבבים דקה.
+      en: Add the garlic, cumin and turmeric and stir for a minute.
+  - id: 5
+    text:
+      he: מוסיפים את העדשים והמים ומביאים לרתיחה. מנמיכים לאש קטנה ומבשלים 25 דקות עם מכסה חצי פתוח.
+      en: Add the lentils and the water and bring to a boil. Lower the heat and simmer for 25 minutes with the lid half on.
+    timer: { duration_sec: 1500 }
+  - id: 6
+    text:
+      he: טוחנים בבלנדר מוט עד שהמרק חלק, או משאירים אותו גס אם אוהבים.
+      en: Blend with an immersion blender until smooth, or leave it chunky if you prefer.
+    equipment: [immersion-blender]
+  - id: 7
+    text:
+      he: מתבלים במלח ובמיץ לימון, טועמים ומגישים.
+      en: Season with salt and lemon juice, taste and serve.

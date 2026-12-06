@@ -1,0 +1,17 @@
+# Ingredient records (SPEC.md 6.2). Amounts in recipes use g, ml or piece.
+# density_g_per_ml is approximate, for converting weight and cups/spoons (SPEC 7.4). Values marked "guess" need checking.
+# tags: only the derived tags (vegan, vegetarian, gluten-free, and kosher, plus exactly one of dairy, meat, parve).
+- { id: tomato, names: { he: עגבנייה, en: tomato }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: cherry-tomatoes, names: { he: עגבניות שרי, en: cherry tomatoes }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: cucumber, names: { he: מלפפון, en: cucumber }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: onion, names: { he: בצל, en: onion }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: red-onion, names: { he: בצל סגול, en: red onion }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: scallion, names: { he: בצל ירוק, en: scallion }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: garlic-clove, names: { he: שן שום, en: garlic clove }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: red-bell-pepper, names: { he: פלפל אדום, en: red bell pepper }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: potato, names: { he: תפוח אדמה, en: potato }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: sweet-potato, names: { he: בטטה, en: sweet potato }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: carrot, names: { he: גזר, en: carrot }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: zucchini, names: { he: קישוא, en: zucchini }, category: vegetables, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: frozen-peas, names: { he: אפונה קפואה, en: frozen peas }, category: vegetables, density_g_per_ml: 0.6, tags: [vegan, vegetarian, gluten-free, kosher, parve] } # density: guess
+- { id: parsley, names: { he: פטרוזיליה, en: parsley }, category: herbs, tags: [vegan, vegetarian, gluten-free, kosher, parve] }

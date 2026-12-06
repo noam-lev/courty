@@ -1,0 +1,56 @@
+id: roasted-vegetables
+status: published
+title:
+  he: ירקות צלויים בתנור
+  en: Oven-roasted vegetables
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 15
+  cook_min: 40
+  total_min: 55
+effort: elaborate
+tags: [vegan, vegetarian, gluten-free, kosher, parve, one-pan, lunch, dinner]
+allergens: []
+servings: 4
+image: twemoji:1f966
+ingredients:
+  - { ref: sweet-potato, amount: 2, unit: piece }
+  - { ref: zucchini, amount: 2, unit: piece }
+  - { ref: red-bell-pepper, amount: 2, unit: piece }
+  - { ref: red-onion, amount: 2, unit: piece }
+  - { ref: carrot, amount: 3, unit: piece }
+  - { ref: olive-oil, amount: 45, unit: ml }
+  - { ref: dried-oregano, amount: 2, unit: g }
+  - { ref: salt, amount: 5, unit: g }
+  - { ref: black-pepper, amount: 1, unit: g }
+steps:
+  - id: 1
+    text:
+      he: מחממים תנור ל-220 מעלות.
+      en: Preheat the oven to 220°C (425°F).
+    equipment: [oven]
+  - id: 2
+    text:
+      he: חותכים את כל הירקות לחתיכות בגודל דומה, בערך שלושה סנטימטרים.
+      en: Cut all the vegetables into pieces of a similar size, about 3 cm.
+    equipment: [cutting-board, knife]
+  - id: 3
+    text:
+      he: מפזרים על מגש תנור בשכבה אחת, ומערבבים עם השמן, המלח, הפלפל והאורגנו.
+      en: Spread on a baking tray in a single layer and toss with the oil, salt, pepper and oregano.
+    equipment: [baking-tray]
+  - id: 4
+    text:
+      he: צולים 20 דקות.
+      en: Roast for 20 minutes.
+    timer: { duration_sec: 1200 }
+    equipment: [oven]
+  - id: 5
+    text:
+      he: מערבבים וצולים עוד 20 דקות, עד שהשוליים מזהיבים והירקות רכים.
+      en: Stir and roast 20 more minutes, until the edges are golden and the vegetables are soft.
+    timer: { duration_sec: 1200 }
+    equipment: [wooden-spoon]

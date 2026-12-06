@@ -1,0 +1,47 @@
+id: tuna-pita
+status: published
+title:
+  he: פיתה עם סלט טונה
+  en: Tuna salad pita
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 10
+  cook_min: 0
+  total_min: 10
+effort: quick
+tags: [kosher, parve, high-protein, no-cook, lunch, dinner]
+allergens: [fish, eggs, mustard, gluten]
+servings: 2
+image: twemoji:1f96a
+ingredients:
+  - { ref: canned-tuna, amount: 160, unit: g, note: { he: משקל מסונן, en: drained weight } }
+  - { ref: mayonnaise, amount: 30, unit: g }
+  - { ref: dijon-mustard, amount: 5, unit: g }
+  - { ref: red-onion, amount: 0.25, unit: piece }
+  - { ref: cucumber, amount: 1, unit: piece }
+  - { ref: lemon, amount: 0.25, unit: piece }
+  - { ref: black-pepper, amount: 0.5, unit: g }
+  - { ref: pita, amount: 2, unit: piece }
+steps:
+  - id: 1
+    text:
+      he: פותחים את קופסת הטונה ומסננים את הנוזל.
+      en: Open the can of tuna and drain the liquid.
+    equipment: [sieve]
+  - id: 2
+    text:
+      he: קוצצים דק את הבצל ואת המלפפון.
+      en: Finely chop the onion and the cucumber.
+    equipment: [cutting-board, knife]
+  - id: 3
+    text:
+      he: מערבבים בקערה את הטונה, המיונז, החרדל, מיץ הלימון, הפלפל והירקות.
+      en: In a bowl, mix the tuna, mayonnaise, mustard, lemon juice, pepper and the vegetables.
+    equipment: [bowl, fork]
+  - id: 4
+    text:
+      he: פותחים את הפיתות וממלאים בסלט.
+      en: Open the pitas and fill them with the salad.
