@@ -4,8 +4,13 @@ import type { ActiveTimer } from "../timer";
 export interface RecipeRepository {
   getRecipe(id: string): Promise<Recipe | null>;
   getIngredient(id: string): Promise<Ingredient | null>;
-  /** Published recipes matching the card, without the excluded ids. Order is random but stable per call. */
+  /**
+   * Published recipes matching the card, in random order, without the excluded ids, at most `limit` (default 3).
+   * A server adapter should filter, exclude and limit in the query, not in memory.
+   */
   listForCard(card: Card, options?: { excludeIds?: string[]; limit?: number }): Promise<Recipe[]>;
+  /** Several ingredients in one call, so a recipe screen does not make one request per ingredient. Unknown ids are skipped. */
+  getIngredients(ids: string[]): Promise<Ingredient[]>;
 }
 
 export interface Storage {

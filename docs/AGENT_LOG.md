@@ -15,6 +15,22 @@ Template:
 
 ---
 
+## 2026-12-06 · Meal suggestion logic (B01) · [PR #8](https://github.com/noam-lev/courty/pull/8)
+- **By:** noam-lev (Claude Code)
+- **What:** `suggestMeal(repo, cards, seenIds)` in `backend/core`: one recipe per card, always three different recipes in a set (even when cards overlap), and recipes already seen are skipped. When a card has nothing unseen left it shows a seen recipe and marks it `recycled`.
+- **Added/changed:** `backend/core/src/suggestion.ts`, `suggestion.test.ts`, export in `index.ts`, `docs/TASKS.md` (B01 done).
+- **How to use (for the frontend agent):**
+  ```ts
+  import { suggestMeal, sampleCards, createInMemoryRecipeRepository, sampleRecipes, sampleIngredients } from "@courty/core";
+  const repo = createInMemoryRecipeRepository(sampleRecipes, sampleIngredients); // later: injected real repository
+  let seenIds: string[] = [];                         // keep in app state, optionally persist with Storage
+  const first = await suggestMeal(repo, sampleCards, seenIds); // first.picks[i] = { card, recipe | null, recycled }
+  seenIds = first.seenIds;                            // pass it back on "three new ones"
+  const next = await suggestMeal(repo, sampleCards, seenIds);
+  ```
+  Rules: always call through the injected `RecipeRepository`, never import the sample data in screens (only in tests and the dev setup). Show `recipe: null` as an empty state, not an error. Use `resolveText(text, lang)` for every `{he, en}` field. Fetch a recipe's ingredients with `repo.getIngredients(ids)` in one call. Everything is async, so show a loading state. Sample cards and recipes are placeholders; the real card definitions and content will replace them without changing this code.
+- **Notes for the other side:** Use it for the "meal suggestion" tab (F03). Keep the returned `seenIds` in memory or in `Storage` and pass it back when the user taps "three new ones". `picks[i].recipe` is null when a card has no recipes at all, so show an empty state. No new dependencies. Port change (additive): `RecipeRepository.getIngredients(ids)` fetches several ingredients in one call, so screens should use it instead of one `getIngredient` per ingredient. Suggestion asks the repository for at most 30 candidates per card, so it keeps working when the data lives in a database.
+
 ## 2026-12-06 · Task board and V1 decisions · [PR #6](https://github.com/noam-lev/courty/pull/6)
 - **By:** noam-lev (Claude Code)
 - **What:** Added `docs/TASKS.md`, the list of V1 work per side with rules for agents (take only `Ready` tasks of your side). Recorded noam's decisions in SPEC §13/§14: internal import (manual or URL crawler), guest mode kept modular, meal suggestion tab with three different recipes and a "three new" button, search later.
