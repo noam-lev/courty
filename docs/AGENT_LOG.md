@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Task board and V1 decisions · [PR #6](https://github.com/noam-lev/courty/pull/6)
+- **By:** noam-lev (Claude Code)
+- **What:** Added `docs/TASKS.md`, the list of V1 work per side with rules for agents (take only `Ready` tasks of your side). Recorded noam's decisions in SPEC §13/§14: internal import (manual or URL crawler), guest mode kept modular, meal suggestion tab with three different recipes and a "three new" button, search later.
+- **Added/changed:** `docs/TASKS.md`, `SPEC.md` (§13, §14), `CLAUDE.md` (For AI assistants).
+- **Notes for the other side:** Read `docs/TASKS.md`. Frontend tasks F01 to F07 are `Ready`. Tell your agent which one to take, and update the status in the PR that finishes it.
+
 ## 2026-12-06 · Core contract: recipe types, Ports, in-memory repo · [PR #5](https://github.com/noam-lev/courty/pull/5)
 - **By:** noam-lev (Claude Code)
 - **What:** Backend plan stage 1. The types the UI builds against, with zod schemas, the v1 Ports, timer helpers, language fallback, and an in-memory `RecipeRepository` with sample recipes.
