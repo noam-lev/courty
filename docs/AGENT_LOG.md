@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Image references, decisions on navigation, translation and timers · PR #TBD
+## 2026-12-06 · Image references, decisions on navigation, translation and timers · [PR #18](https://github.com/noam-lev/courty/pull/18)
 - **By:** noam-lev (Claude Code)
 - **What:** noam approved Expo Router, i18next + react-i18next, and "no background notifications for timers in v1" (SPEC §3, §12, §13 updated). noam does not like the Twemoji illustrations and will likely replace them, so `recipe.image` is now an opaque reference with three forms: `twemoji:<hex>`, an `https://` URL, or `/recipes/<file>` (a file in `backend/content/assets/recipes/`, copied by the content build into the generated, gitignored `frontend/app/public/recipes/`). Content tests check the form and that asset files exist. Steps to swap are in `backend/content/README.md`.
 - **Added/changed:** `backend/content` (`src/images.ts`, tests, `scripts/build.mjs` copy step, `assets/recipes/`, README), `backend/core/src/schema.ts` (comment only), `.gitignore`, `SPEC.md`, `docs/TASKS.md` (F09, F10 added, B06 on hold).
