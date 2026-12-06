@@ -3,7 +3,7 @@ import { twemojiUrl } from "./twemoji";
 
 describe("twemojiUrl", () => {
   it("builds the CDN url from the convention", () => {
-    expect(twemojiUrl("twemoji:1f373")).toBe("https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/72x72/1f373.png");
+    expect(twemojiUrl("twemoji:1f373")).toBe("https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f373.svg");
   });
   it("returns null for no image or an unknown format", () => {
     expect(twemojiUrl(null)).toBeNull();

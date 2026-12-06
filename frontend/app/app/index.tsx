@@ -60,6 +60,7 @@ export default function Home() {
         {searching ? (
           <TextInput
             autoFocus
+            returnKeyType="search"
             placeholder={t("home.searchPlaceholder")}
             placeholderTextColor={c.textMuted}
             style={[styles.search, { color: c.text, backgroundColor: c.surface, borderColor: c.sage }]}
@@ -132,11 +133,11 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, padding: space.xl, gap: space.md, maxWidth: 560, width: "100%", alignSelf: "center" },
-  top: { flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 64 },
+  top: { flexDirection: "row", alignItems: "center", gap: space.sm, height: 72 },
   titles: { flex: 1 },
   title: { fontFamily: fonts.heading, fontSize: fontSize.screenTitle },
   subtitle: { fontFamily: fonts.body, fontSize: fontSize.body, marginTop: space.xs },
-  search: { flex: 1, minHeight: touch.min, borderRadius: radius.pill, borderWidth: 2, paddingHorizontal: space.xl, fontFamily: fonts.body, fontSize: fontSize.body },
+  search: { flex: 1, minHeight: touch.min, borderRadius: radius.pill, borderWidth: 2, paddingHorizontal: space.xl, fontFamily: fonts.body, fontSize: fontSize.body, outlineWidth: 0 },
   round: { width: touch.min, height: touch.min, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
   roundText: { fontFamily: fonts.heading, fontSize: fontSize.body },
   loading: { flex: 1, alignItems: "center", justifyContent: "center", gap: space.md },
