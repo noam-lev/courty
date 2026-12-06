@@ -26,7 +26,7 @@ tools/importer/        Recipe import (paste, URL, screenshot, video) -> draft in
 tools/validate/        Validates every recipe in packages/content
 ```
 
-None of this exists yet; create folders as the work needs them. Package manager and workspace tool are not decided yet (guess: pnpm workspaces). Agree on it in a PR before adding the first package.
+Only the folders needed so far exist (`packages/core`); create the others as the work needs them. **Package manager: pnpm workspaces** (decided 2026-12-06). Language: TypeScript strict. Tests: vitest. Run `pnpm install`, `pnpm lint`, `pnpm test` from the root. Other decided tooling for the backend side: recipe content is written as YAML and compiled to JSON at build time; schemas and validation use zod.
 
 ## Hard rules
 

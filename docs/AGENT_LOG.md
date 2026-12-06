@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Monorepo scaffold (pnpm, TypeScript, vitest) · [PR #4](https://github.com/noam-lev/courty/pull/4)
+- **By:** noam-lev (Claude Code)
+- **What:** Backend plan stage 0. pnpm workspaces, shared strict tsconfig, vitest, root `lint`/`test` scripts, and an empty `@courty/core` package so CI runs for real.
+- **Added/changed:** `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc`, `packages/core/*`, `CLAUDE.md` (layout and tooling), `SPEC.md` §13.
+- **Notes for the other side:** New dev dependencies: `typescript`, `vitest`. Use `pnpm install` from the root; `apps/app` can be added as a workspace package. Next: a small PR with the recipe types and Ports in `packages/core`, so the UI can build against it.
+
 ## 2026-12-06 · Branch naming rules, no mutual review · [PR #3](https://github.com/noam-lev/courty/pull/3)
 - **By:** noam-lev (Claude Code)
 - **What:** Branch names must now describe the work: `<type>/<area>-<what>`. Generic names like `claude/...` are not allowed, and merged branches are deleted. Dropped mutual review: noam-lev's PRs are not reviewed by shoham717.
