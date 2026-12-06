@@ -15,6 +15,13 @@ Template:
 
 ---
 
+## 2026-12-06 · Content seed: ingredients, dictionaries, 21 recipes (B02) · [PR #PR](https://github.com/noam-lev/courty/pull/PR)
+- **By:** noam-lev (Claude Code)
+- **What:** New package `@courty/content` in `backend/content`: 57 ingredients, tags, allergens, equipment and a 15-term glossary, plus 21 simple recipes in Hebrew and English (8 quick, 7 medium, 6 elaborate), written in YAML and compiled to JSON. Tests check every file against the core zod schemas, references, both languages, and that each recipe's diet/kosher tags and allergens match its ingredients. Recipes are AI-written (`source.type: ai-generated`) and published; merging this PR is the human approval.
+- **Added/changed:** `backend/content/*` (`data/`, `scripts/build.mjs`, `src/`), `pnpm-lock.yaml`, `docs/TASKS.md` (B02 done, B04 note).
+- **How to use (for the frontend agent):** `import { recipes, ingredients, tags, allergens, equipment, glossary } from "@courty/content"`, then `createInMemoryRecipeRepository(recipes, ingredients)` from `@courty/core` in the dev setup instead of the sample data. Screens still only talk to the injected `RecipeRepository`. `tags`, `allergens`, `equipment` and `glossary` give the `{he, en}` display names for the ids used in recipes (equipment is for the "what to put on the counter" card).
+- **Notes for the other side:** New dev dependency `yaml` (build only); `zod` and `@courty/core` as dependencies of `@courty/content`. No template or Port changes. `dist/` is gitignored and generated on `pnpm install` (a `prepare` script). Densities and some store-bought ingredient tags (bread, granola, parmesan) are guesses, marked in the YAML.
+
 ## 2026-12-06 · Meal suggestion logic (B01) · [PR #8](https://github.com/noam-lev/courty/pull/8)
 - **By:** noam-lev (Claude Code)
 - **What:** `suggestMeal(repo, cards, seenIds)` in `backend/core`: one recipe per card, always three different recipes in a set (even when cards overlap), and recipes already seen are skipped. When a card has nothing unseen left it shows a seen recipe and marks it `recycled`.

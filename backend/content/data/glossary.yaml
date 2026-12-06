@@ -1,0 +1,76 @@
+# Cooking terms shown when the user taps a word (SPEC.md 7.4). Short, plain explanations.
+- id: chop
+  term: { he: לקצוץ, en: Chop }
+  definition:
+    he: לחתוך לחתיכות קטנות מאוד, בערך בגודל של גרגר אורז.
+    en: Cut into very small pieces, about the size of a grain of rice.
+- id: dice
+  term: { he: לחתוך לקוביות, en: Dice }
+  definition:
+    he: לחתוך לקוביות בגודל דומה, בערך סנטימטר, כדי שיתבשלו באותו קצב.
+    en: Cut into even cubes, about 1 cm, so they cook at the same pace.
+- id: slice
+  term: { he: לפרוס, en: Slice }
+  definition:
+    he: לחתוך לפרוסות דקות ושוות.
+    en: Cut into thin, even slices.
+- id: grate
+  term: { he: לגרר, en: Grate }
+  definition:
+    he: לשפשף על פומפייה כדי לקבל פירורים או רצועות דקות.
+    en: Rub against a grater to get small shreds.
+- id: saute
+  term: { he: להזהיב, en: Sauté until golden }
+  definition:
+    he: לטגן בקצת שמן על אש בינונית ולערבב מדי פעם, עד שהצבע משתנה לזהוב.
+    en: Fry in a little oil over medium heat, stirring now and then, until it turns golden.
+- id: fry
+  term: { he: לטגן, en: Fry }
+  definition:
+    he: לבשל במחבת עם שמן חם.
+    en: Cook in a pan with hot oil.
+- id: boil
+  term: { he: להביא לרתיחה, en: Bring to a boil }
+  definition:
+    he: לחמם על אש גבוהה עד שהנוזל מבעבע בחוזקה.
+    en: Heat over high heat until the liquid bubbles hard.
+- id: simmer
+  term: { he: לבשל על אש קטנה, en: Simmer }
+  definition:
+    he: לבשל על אש נמוכה כך שמופיעות רק בועות קטנות מדי פעם.
+    en: Cook over low heat so only small bubbles rise now and then.
+- id: drain
+  term: { he: לסנן, en: Drain }
+  definition:
+    he: לשפוך למסננת כדי להיפטר מהנוזל.
+    en: Pour into a sieve to get rid of the liquid.
+- id: whisk
+  term: { he: לטרוף, en: Whisk }
+  definition:
+    he: לערבב מהר עם מזלג או מטרפה עד שהתערובת אחידה.
+    en: Mix quickly with a fork or whisk until smooth.
+- id: preheat
+  term: { he: לחמם תנור מראש, en: Preheat }
+  definition:
+    he: להדליק את התנור לטמפרטורה הנדרשת ולחכות שיגיע אליה לפני שמכניסים את האוכל. לוקח בערך 10 עד 15 דקות.
+    en: Turn the oven on to the right temperature and wait until it gets there before the food goes in. Takes about 10 to 15 minutes.
+- id: season
+  term: { he: לתבל, en: Season }
+  definition:
+    he: להוסיף מלח, פלפל ותבלינים. כדאי לטעום ולהוסיף לפי הטעם.
+    en: Add salt, pepper and spices. Taste and add more if needed.
+- id: fluff
+  term: { he: לפורר במזלג, en: Fluff with a fork }
+  definition:
+    he: להפריד את הגרגרים בעדינות עם מזלג, כדי שלא יידבקו.
+    en: Gently separate the grains with a fork so they don't stick.
+- id: al-dente
+  term: { he: אל דנטה, en: Al dente }
+  definition:
+    he: פסטה שבושלה עד שהיא רכה אבל עדיין מעט קשה בביס.
+    en: Pasta cooked until soft but still slightly firm to the bite.
+- id: rest
+  term: { he: לתת לנוח, en: Rest }
+  definition:
+    he: להשאיר את האוכל כמה דקות אחרי הבישול, כדי שהמיצים יתפזרו והוא יהיה עסיסי.
+    en: Leave the food for a few minutes after cooking so the juices settle and it stays moist.

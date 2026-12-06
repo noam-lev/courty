@@ -1,0 +1,51 @@
+id: egg-fried-rice
+status: published
+title:
+  he: אורז מוקפץ עם ביצה וירקות
+  en: Egg fried rice with vegetables
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 5
+  cook_min: 9
+  total_min: 14
+effort: quick
+tags: [vegetarian, kosher-parve]
+allergens: [eggs, soy, gluten]
+servings: 2
+ingredients:
+  - { ref: cooked-rice, amount: 400, unit: g, note: { he: עדיף אורז מאתמול, en: day-old rice works best } }
+  - { ref: egg, amount: 2, unit: piece }
+  - { ref: frozen-peas, amount: 100, unit: g }
+  - { ref: carrot, amount: 1, unit: piece }
+  - { ref: scallion, amount: 2, unit: piece }
+  - { ref: soy-sauce, amount: 30, unit: ml }
+  - { ref: vegetable-oil, amount: 20, unit: ml }
+steps:
+  - id: 1
+    text:
+      he: חותכים את הגזר לקוביות קטנות ופורסים את הבצל הירוק.
+      en: Dice the carrot small and slice the scallions.
+    equipment: [cutting-board, knife]
+  - id: 2
+    text:
+      he: מחממים את השמן במחבת גדולה על אש גבוהה ומקפיצים את הגזר והאפונה שלוש דקות.
+      en: Heat the oil in a large pan over high heat and stir-fry the carrot and peas for three minutes.
+    timer: { duration_sec: 180 }
+    equipment: [pan, wooden-spoon]
+  - id: 3
+    text:
+      he: דוחפים את הירקות לצד, שוברים את הביצים לצד הריק ומערבבים עד שהן נקרשות, בערך דקה.
+      en: Push the vegetables aside, crack the eggs into the empty side and stir until they set, about a minute.
+    timer: { duration_sec: 60 }
+  - id: 4
+    text:
+      he: מוסיפים את האורז, מפרקים גושים ומקפיצים ארבע דקות.
+      en: Add the rice, break up any clumps and stir-fry for four minutes.
+    timer: { duration_sec: 240 }
+  - id: 5
+    text:
+      he: מוסיפים את רוטב הסויה והבצל הירוק, מערבבים דקה ומגישים.
+      en: Add the soy sauce and scallions, stir for a minute and serve.

@@ -1,0 +1,52 @@
+id: couscous-salad
+status: published
+title:
+  he: סלט קוסקוס עם ירקות
+  en: Couscous salad with vegetables
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 15
+  cook_min: 5
+  total_min: 20
+effort: medium
+tags: [vegan, vegetarian, kosher-parve]
+allergens: [gluten]
+servings: 3
+ingredients:
+  - { ref: couscous, amount: 200, unit: g }
+  - { ref: water, amount: 250, unit: ml }
+  - { ref: salt, amount: 4, unit: g }
+  - { ref: olive-oil, amount: 30, unit: ml }
+  - { ref: cherry-tomatoes, amount: 200, unit: g }
+  - { ref: cucumber, amount: 2, unit: piece }
+  - { ref: parsley, amount: 15, unit: g }
+  - { ref: lemon, amount: 1, unit: piece }
+steps:
+  - id: 1
+    text:
+      he: מרתיחים את המים בקומקום.
+      en: Boil the water in a kettle.
+    equipment: [kettle]
+  - id: 2
+    text:
+      he: שמים בקערה את הקוסקוס, המלח וכף מהשמן, יוצקים מעל את המים הרותחים, מכסים ומחכים חמש דקות.
+      en: Put the couscous, the salt and a spoonful of the oil in a bowl, pour the boiling water over, cover and wait five minutes.
+    timer: { duration_sec: 300 }
+    equipment: [bowl]
+  - id: 3
+    text:
+      he: בינתיים חוצים את עגבניות השרי, חותכים את המלפפונים לקוביות וקוצצים את הפטרוזיליה.
+      en: Meanwhile, halve the cherry tomatoes, dice the cucumbers and chop the parsley.
+    equipment: [cutting-board, knife]
+  - id: 4
+    text:
+      he: מפוררים את הקוסקוס במזלג.
+      en: Fluff the couscous with a fork.
+    equipment: [fork]
+  - id: 5
+    text:
+      he: מוסיפים את הירקות, סוחטים את הלימון, מוסיפים את שאר השמן ומערבבים.
+      en: Add the vegetables, squeeze in the lemon, add the rest of the oil and mix.

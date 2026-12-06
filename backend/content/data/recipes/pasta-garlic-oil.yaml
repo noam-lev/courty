@@ -1,0 +1,57 @@
+id: pasta-garlic-oil
+status: published
+title:
+  he: ספגטי שום ושמן זית
+  en: Spaghetti with garlic and olive oil
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 5
+  cook_min: 15
+  total_min: 20
+effort: medium
+tags: [vegan, vegetarian, kosher-parve]
+allergens: [gluten]
+servings: 2
+ingredients:
+  - { ref: water, amount: 2000, unit: ml, note: { he: לבישול הפסטה, en: for cooking the pasta } }
+  - { ref: salt, amount: 15, unit: g, note: { he: למי הבישול, en: for the pasta water } }
+  - { ref: spaghetti, amount: 200, unit: g }
+  - { ref: olive-oil, amount: 45, unit: ml }
+  - { ref: garlic-clove, amount: 4, unit: piece }
+  - { ref: parsley, amount: 10, unit: g }
+  - { ref: black-pepper, amount: 1, unit: g }
+steps:
+  - id: 1
+    text:
+      he: מביאים לרתיחה סיר גדול עם המים והמלח.
+      en: Bring a large pot of water to a boil with the salt.
+    equipment: [pot]
+  - id: 2
+    text:
+      he: פורסים דק את השום וקוצצים את הפטרוזיליה.
+      en: Thinly slice the garlic and chop the parsley.
+    equipment: [cutting-board, knife]
+  - id: 3
+    text:
+      he: מבשלים את הספגטי עד שהוא אל דנטה, לפי הזמן שעל האריזה, בערך תשע דקות.
+      en: Cook the spaghetti until al dente, for the time on the package, about nine minutes.
+    timer: { duration_sec: 540 }
+    equipment: [pot]
+  - id: 4
+    text:
+      he: בדקות האחרונות מחממים את השמן במחבת על אש נמוכה ומטגנים את השום עד שהוא מזהיב קלות, בערך שתי דקות.
+      en: In the last minutes, warm the oil in a pan over low heat and fry the garlic until lightly golden, about two minutes.
+    timer: { duration_sec: 120 }
+    equipment: [pan]
+  - id: 5
+    text:
+      he: שומרים רבע כוס ממי הבישול ומסננים את הספגטי.
+      en: Save a quarter cup of the cooking water and drain the spaghetti.
+    equipment: [sieve]
+  - id: 6
+    text:
+      he: מעבירים את הספגטי למחבת עם מי הבישול, מערבבים היטב, ומפזרים פטרוזיליה ופלפל שחור.
+      en: Move the spaghetti to the pan with the saved water, toss well, and finish with parsley and black pepper.

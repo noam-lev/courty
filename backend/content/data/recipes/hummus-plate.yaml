@@ -1,0 +1,45 @@
+id: hummus-plate
+status: published
+title:
+  he: צלחת חומוס עם ירקות ופיתה
+  en: Hummus plate with vegetables and pita
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 7
+  cook_min: 3
+  total_min: 10
+effort: quick
+tags: [vegan, vegetarian, kosher-parve]
+allergens: [sesame, gluten]
+servings: 2
+ingredients:
+  - { ref: hummus, amount: 250, unit: g }
+  - { ref: olive-oil, amount: 10, unit: ml }
+  - { ref: paprika, amount: 1, unit: g }
+  - { ref: tomato, amount: 1, unit: piece }
+  - { ref: cucumber, amount: 1, unit: piece }
+  - { ref: pita, amount: 2, unit: piece }
+steps:
+  - id: 1
+    text:
+      he: מורחים את החומוס על צלחת ויוצרים גומה במרכז בעזרת כף.
+      en: Spread the hummus on a plate and make a hollow in the middle with a spoon.
+    equipment: [plate]
+  - id: 2
+    text:
+      he: יוצקים שמן זית לגומה ומפזרים פפריקה.
+      en: Pour the olive oil into the hollow and sprinkle with paprika.
+  - id: 3
+    text:
+      he: פורסים את העגבנייה והמלפפון ומסדרים לצד החומוס.
+      en: Slice the tomato and cucumber and arrange them next to the hummus.
+    equipment: [cutting-board, knife]
+  - id: 4
+    text:
+      he: מחממים את הפיתות במחבת יבשה, בערך דקה מכל צד, ומגישים.
+      en: Warm the pitas in a dry pan, about a minute on each side, and serve.
+    timer: { duration_sec: 120 }
+    equipment: [pan]

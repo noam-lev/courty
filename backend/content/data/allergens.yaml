@@ -1,0 +1,30 @@
+# Allergens (SPEC.md 7.5). Guidance only: always shown with the disclaimer.
+# List based on the common major allergens (EU / Israeli labeling). Hebrew names are our wording.
+- id: gluten
+  names: { he: גלוטן, en: Gluten }
+- id: milk
+  names: { he: חלב, en: Milk }
+- id: eggs
+  names: { he: ביצים, en: Eggs }
+- id: fish
+  names: { he: דגים, en: Fish }
+- id: shellfish
+  names: { he: סרטנאים, en: Shellfish }
+- id: molluscs
+  names: { he: רכיכות, en: Molluscs }
+- id: peanuts
+  names: { he: בוטנים, en: Peanuts }
+- id: tree-nuts
+  names: { he: אגוזים, en: Tree nuts }
+- id: sesame
+  names: { he: שומשום, en: Sesame }
+- id: soy
+  names: { he: סויה, en: Soy }
+- id: celery
+  names: { he: סלרי, en: Celery }
+- id: mustard
+  names: { he: חרדל, en: Mustard }
+- id: sulfites
+  names: { he: סולפיטים, en: Sulfites }
+- id: lupin
+  names: { he: תורמוס, en: Lupin }

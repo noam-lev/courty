@@ -1,0 +1,59 @@
+id: baked-pasta-cheese
+status: published
+title:
+  he: פסטה אפויה ברוטב עגבניות וגבינה
+  en: Baked pasta with tomato sauce and cheese
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 15
+  cook_min: 35
+  total_min: 50
+effort: elaborate
+tags: [vegetarian, kosher-dairy]
+allergens: [gluten, milk]
+servings: 4
+ingredients:
+  - { ref: water, amount: 3000, unit: ml, note: { he: לבישול הפסטה, en: for cooking the pasta } }
+  - { ref: salt, amount: 20, unit: g, note: { he: רובו למי הבישול, en: mostly for the pasta water } }
+  - { ref: penne, amount: 400, unit: g }
+  - { ref: olive-oil, amount: 15, unit: ml }
+  - { ref: garlic-clove, amount: 2, unit: piece }
+  - { ref: crushed-tomatoes, amount: 400, unit: g }
+  - { ref: dried-oregano, amount: 1, unit: g }
+  - { ref: grated-yellow-cheese, amount: 200, unit: g }
+  - { ref: parmesan, amount: 40, unit: g }
+steps:
+  - id: 1
+    text:
+      he: מחממים תנור ל-200 מעלות ומביאים לרתיחה סיר גדול עם המים ורוב המלח.
+      en: Preheat the oven to 200°C (400°F) and bring a large pot of water to a boil with most of the salt.
+    equipment: [oven, pot]
+  - id: 2
+    text:
+      he: מבשלים את הפסטה שתי דקות פחות מהזמן שעל האריזה, בערך שמונה דקות.
+      en: Cook the pasta two minutes less than the time on the package, about eight minutes.
+    timer: { duration_sec: 480 }
+  - id: 3
+    text:
+      he: בינתיים קוצצים את השום, מטגנים אותו בשמן במחבת דקה, מוסיפים את העגבניות, האורגנו וקורט מלח ומבשלים שמונה דקות.
+      en: Meanwhile, chop the garlic, fry it in the oil in a pan for a minute, then add the tomatoes, oregano and a pinch of salt and cook for eight minutes.
+    timer: { duration_sec: 480 }
+    equipment: [cutting-board, knife, pan, wooden-spoon]
+  - id: 4
+    text:
+      he: מסננים את הפסטה ומערבבים בתבנית עם הרוטב וחצי מהגבינה הצהובה.
+      en: Drain the pasta and mix it in the baking dish with the sauce and half the yellow cheese.
+    equipment: [sieve, baking-dish]
+  - id: 5
+    text:
+      he: מפזרים מעל את שאר הגבינה הצהובה ואת הפרמזן.
+      en: Sprinkle the rest of the yellow cheese and the parmesan on top.
+  - id: 6
+    text:
+      he: אופים 20 דקות, עד שהגבינה מזהיבה ומבעבעת.
+      en: Bake for 20 minutes, until the cheese is golden and bubbling.
+    timer: { duration_sec: 1200 }
+    equipment: [oven]

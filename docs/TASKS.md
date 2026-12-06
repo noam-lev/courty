@@ -20,6 +20,7 @@ Sizes are guesses: S = days, M = about a week, L = two weeks or more.
 | T02 | Recipe/ingredient/card types (zod), Ports, timer helpers, language fallback, in-memory repository with sample data | B | #5 |
 | T03 | Split into `backend/` and `frontend/`, CODEOWNERS | B | #5 |
 | B01 | Meal suggestion logic: `suggestMeal(repo, cards, seenIds)` in `backend/core` | B | #8 |
+| B02 | Content seed in `backend/content`: ingredients, tags, allergens, equipment, glossary, 21 recipes | B | #PR |
 
 ## Ready: frontend (shoham717)
 
@@ -39,9 +40,8 @@ Build against `@courty/core`: `createInMemoryRecipeRepository(sampleRecipes, sam
 
 | ID | Task | Size | Notes |
 |---|---|---|---|
-| B02 | Content seed in `backend/content`: ingredients, tags, allergens, glossary, then about 20 recipes | L | Waiting for noam's go |
 | B03 | Web adapters in `backend/adapters/web`: `Storage` (localStorage), `ScreenAwake` (Wake Lock API), `Notifier` (no-op) | S | See the notes in SPEC §5 |
-| B04 | `backend/tools/validate` and a CI step | M | Needs B02 for real data |
+| B04 | `backend/tools/validate` and a CI step | M | Content checks already run in `backend/content` tests (B02); move them here and add a CI step |
 | B05 | Importer, first for pasted text and URL: crawler that reads Schema.org Recipe, falls back to a language model; output is a draft in the template, reviewed by a person | L | Needs a model decision (open) |
 | B06 | Unit and weight/volume conversion, amount formatting | M | Needed by recipe screens; unit tests required |
 

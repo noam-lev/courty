@@ -1,0 +1,59 @@
+id: shakshuka
+status: published
+title:
+  he: שקשוקה
+  en: Shakshuka
+source:
+  type: ai-generated
+  url: null
+  credit: null
+times:
+  prep_min: 5
+  cook_min: 20
+  total_min: 25
+effort: medium
+tags: [vegetarian, gluten-free, kosher-parve, one-pan]
+allergens: [eggs]
+servings: 2
+ingredients:
+  - { ref: olive-oil, amount: 30, unit: ml }
+  - { ref: onion, amount: 1, unit: piece }
+  - { ref: red-bell-pepper, amount: 1, unit: piece }
+  - { ref: garlic-clove, amount: 2, unit: piece }
+  - { ref: paprika, amount: 3, unit: g }
+  - { ref: cumin, amount: 2, unit: g }
+  - { ref: crushed-tomatoes, amount: 400, unit: g }
+  - { ref: tomato-paste, amount: 15, unit: g }
+  - { ref: salt, amount: 3, unit: g }
+  - { ref: egg, amount: 4, unit: piece }
+  - { ref: parsley, amount: 5, unit: g }
+steps:
+  - id: 1
+    text:
+      he: קוצצים את הבצל, הפלפל והשום.
+      en: Chop the onion, the pepper and the garlic.
+    equipment: [cutting-board, knife]
+  - id: 2
+    text:
+      he: מחממים את השמן במחבת רחבה על אש בינונית ומזהיבים את הבצל והפלפל חמש דקות.
+      en: Heat the oil in a wide pan over medium heat and sauté the onion and pepper for five minutes.
+    timer: { duration_sec: 300 }
+    equipment: [pan, wooden-spoon]
+  - id: 3
+    text:
+      he: מוסיפים את השום, הפפריקה והכמון ומערבבים דקה.
+      en: Add the garlic, paprika and cumin and stir for a minute.
+  - id: 4
+    text:
+      he: מוסיפים את העגבניות המרוסקות, הרסק והמלח ומבשלים על אש קטנה שמונה דקות.
+      en: Add the crushed tomatoes, the tomato paste and the salt, and simmer for eight minutes.
+    timer: { duration_sec: 480 }
+  - id: 5
+    text:
+      he: עושים ארבע גומות ברוטב, שוברים ביצה לכל גומה, מכסים ומבשלים עד שהחלבון לבן, בערך שש דקות.
+      en: Make four hollows in the sauce, crack an egg into each, cover and cook until the whites are set, about six minutes.
+    timer: { duration_sec: 360 }
+  - id: 6
+    text:
+      he: מפזרים פטרוזיליה קצוצה ומגישים ישר מהמחבת, עם לחם אם יש.
+      en: Sprinkle with chopped parsley and serve straight from the pan, with bread if you have some.
