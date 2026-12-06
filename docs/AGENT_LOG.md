@@ -22,6 +22,12 @@ Template:
 - **How to use (for the frontend agent):** `import { recipes, ingredients, tags, allergens, equipment, glossary } from "@courty/content"`, then `createInMemoryRecipeRepository(recipes, ingredients)` from `@courty/core` in the dev setup instead of the sample data. Screens still only talk to the injected `RecipeRepository`. `tags`, `allergens`, `equipment` and `glossary` give the `{he, en}` display names for the ids used in recipes (equipment is for the "what to put on the counter" card).
 - **Notes for the other side:** New dev dependency `yaml` (build only); `zod` and `@courty/core` as dependencies of `@courty/content`. No template or Port changes. `dist/` is gitignored and generated on `pnpm install` (a `prepare` script). Densities and some store-bought ingredient tags (bread, granola, parmesan) are guesses, marked in the YAML.
 
+## 2026-12-06 · Web adapters: Storage, ScreenAwake, Notifier (B03) · [PR #9](https://github.com/noam-lev/courty/pull/9)
+- **By:** noam-lev (Claude Code)
+- **What:** The three v1 Ports now have web implementations in the new package `@courty/adapters-web` (`backend/adapters/web`).
+- **Added/changed:** `backend/adapters/web/*` (`createWebStorage`, `createWebScreenAwake`, `createNoopNotifier`, tests), `docs/TASKS.md` (B03 done).
+- **Notes for the other side:** New workspace package, no new third-party dependencies (it depends on `@courty/core`). Create them once at app start and inject them: `createWebStorage()` (localStorage with a `courty:` prefix, falls back to memory if the browser blocks storage), `createWebScreenAwake()` (Screen Wake Lock API; asks again when the tab becomes visible; does nothing on browsers without it, so `acquire()` is always safe), `createNoopNotifier()` (does nothing in v1: show timers inside the app, real notifications are v2). Call `const release = await screenAwake.acquire()` when cooking mode opens and `release()` when it closes. Do not call `localStorage`, `navigator.wakeLock` or `Notification` directly in the app.
+
 ## 2026-12-06 · Meal suggestion logic (B01) · [PR #8](https://github.com/noam-lev/courty/pull/8)
 - **By:** noam-lev (Claude Code)
 - **What:** `suggestMeal(repo, cards, seenIds)` in `backend/core`: one recipe per card, always three different recipes in a set (even when cards overlap), and recipes already seen are skipped. When a card has nothing unseen left it shows a seen recipe and marks it `recycled`.
