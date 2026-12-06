@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Web adapters: Storage, ScreenAwake, Notifier (B03) · PR #TBD
+## 2026-12-06 · Web adapters: Storage, ScreenAwake, Notifier (B03) · [PR #9](https://github.com/noam-lev/courty/pull/9)
 - **By:** noam-lev (Claude Code)
 - **What:** The three v1 Ports now have web implementations in the new package `@courty/adapters-web` (`backend/adapters/web`).
 - **Added/changed:** `backend/adapters/web/*` (`createWebStorage`, `createWebScreenAwake`, `createNoopNotifier`, tests), `docs/TASKS.md` (B03 done).
