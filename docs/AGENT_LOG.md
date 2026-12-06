@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Core contract: recipe types, Ports, in-memory repo · PR #TBD
+- **By:** noam-lev (Claude Code)
+- **What:** Backend plan stage 1. The types the UI builds against, with zod schemas, the v1 Ports, timer helpers, language fallback, and an in-memory `RecipeRepository` with sample recipes.
+- **Added/changed:** `packages/core/src/*` (`schema.ts`, `timer.ts`, `language.ts`, `ports/`, `testing/`), tests, `packages/core/package.json`.
+- **Notes for the other side:** New dependency: `zod` (in `@courty/core`). New Ports: `RecipeRepository`, `Storage`, `ScreenAwake`, `Notifier`. `apps/app` can use `createInMemoryRecipeRepository(sampleRecipes, sampleIngredients)` and `sampleCards` until real content exists. `resolveText(text, lang)` returns `{text, isFallback}`. Timers hold `endsAt` (epoch ms). Changes to these types should come as a small PR, since the UI depends on them.
+
 ## 2026-12-06 · Monorepo scaffold (pnpm, TypeScript, vitest) · [PR #4](https://github.com/noam-lev/courty/pull/4)
 - **By:** noam-lev (Claude Code)
 - **What:** Backend plan stage 0. pnpm workspaces, shared strict tsconfig, vitest, root `lint`/`test` scripts, and an empty `@courty/core` package so CI runs for real.
