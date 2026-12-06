@@ -15,6 +15,14 @@ Template:
 
 ---
 
+## 2026-12-06 · Ingredient plural names (B08) · PR #TBD
+- **By:** noam-lev (Claude Code)
+- **What:** Ingredients counted in pieces now carry `plural: {he, en}` (lemon / lemons). New `ingredientNameFor(ingredient, value, lang)` in `backend/core/src/units.ts` returns the right form: up to 1 (including ¼ and ½) is singular, above 1 is plural; ingredients without `plural` (flour, oil) keep their name. Filled for the 17 ingredients used in pieces. A content test requires a plural in both languages for every ingredient used in pieces, and forbids plurals elsewhere.
+- **Added/changed:** `backend/core` (`schema.ts`, `units.ts`, tests), `backend/content/data/ingredients/*.yaml`, content test, `SPEC.md` (7.4, 13), `docs/TASKS.md`.
+- **Notes for the other side:** In the ingredient list, show `ingredientNameFor(ingredient, displayAmount(...).value, lang)` instead of the raw name. Pass the `value` from `displayAmount`. No new dependencies.
+
+---
+
 ## 2026-12-06 · Units and amount formatting (B06) · [PR #19](https://github.com/noam-lev/courty/pull/19)
 - **By:** noam-lev (Claude Code)
 - **What:** `backend/core/src/units.ts` adds `displayAmount(amount, unit, ingredient, system = "metric")`, which turns a stored amount (g, ml, piece) into `{ quantity, unit, value }`. Pieces keep kitchen fractions (0.25 shows "¼", 1.5 shows "1½"). Metric rounds like a recipe and switches to kg/l from 1000. Weights under 2 g become `pinch` (empty quantity). US mode gives tsp, tbsp and cup, converting weights through `densityGPerMl`; with no density a weight stays in grams. New optional `Ingredient.cupMode` (`tablespoon_based` for butter-like items). Also exports `toMl` and `toGrams`.

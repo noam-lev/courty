@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { displayAmount, toGrams, toMl } from "./units";
+import { displayAmount, ingredientNameFor, toGrams, toMl } from "./units";
 
 const flour = { densityGPerMl: 0.53 };
 const butter = { densityGPerMl: 0.96, cupMode: "tablespoon_based" as const };
@@ -66,5 +66,23 @@ describe("conversions", () => {
     expect(toGrams(200, "ml", 0.5)).toBe(100);
     expect(toMl(100, "g", undefined)).toBeNull();
     expect(toGrams(3, "piece", 1)).toBeNull();
+  });
+});
+
+describe("ingredientNameFor", () => {
+  const lemon = { names: { he: "לימון", en: "lemon" }, plural: { he: "לימונים", en: "lemons" } };
+  const flour = { names: { he: "קמח", en: "flour" } };
+  it("is singular up to 1 and plural above", () => {
+    expect(ingredientNameFor(lemon, 0.25, "en")).toBe("lemon");
+    expect(ingredientNameFor(lemon, 0.5, "he")).toBe("לימון");
+    expect(ingredientNameFor(lemon, 1, "en")).toBe("lemon");
+    expect(ingredientNameFor(lemon, 1.5, "en")).toBe("lemons");
+    expect(ingredientNameFor(lemon, 2, "he")).toBe("לימונים");
+  });
+  it("ignores ingredients without a plural", () => {
+    expect(ingredientNameFor(flour, 300, "en")).toBe("flour");
+  });
+  it("works with displayAmount", () => {
+    expect(ingredientNameFor(lemon, displayAmount(1.5, "piece", undefined).value, "en")).toBe("lemons");
   });
 });

@@ -29,6 +29,8 @@ export const AllergenIdSchema = IdSchema;
 export const IngredientSchema = z.object({
   id: IdSchema,
   names: LocalizedTextSchema,
+  /** Plural form, only for ingredients counted in pieces (lemon, lemons). Others have none. Used when the amount is above 1. */
+  plural: LocalizedTextSchema.optional(),
   category: z.string().min(1),
   densityGPerMl: z.number().positive().optional(),
   /** How the US system measures it: `tablespoon_based` (butter) uses spoons instead of cups. Default is cups. */
