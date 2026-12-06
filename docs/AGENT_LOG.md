@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Agent log and frontend code owners · PR #2
+## 2026-12-06 · Agent log and frontend code owners · [PR #2](https://github.com/noam-lev/courty/pull/2)
 - **By:** noam-lev (Claude Code)
 - **What:** Added this log and the rule that every PR into `dev` adds an entry. Set shoham717 as owner of the frontend side.
 - **Added/changed:** `docs/AGENT_LOG.md`, `CLAUDE.md` (Agent log section, ownership table), `.github/CODEOWNERS`.
