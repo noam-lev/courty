@@ -61,15 +61,22 @@ Two developers, each on a separate part. Ownership is enforced through `.github/
 | Backend / logic / content | `packages/core`, `packages/content`, `packages/adapters-*` (guess), `tools/` | noam-lev |
 | Frontend / UI | `apps/app`, `packages/ui-tokens`, `packages/i18n` | shoham717 |
 
-Shared files (`CLAUDE.md`, `SPEC.md`, root config, CI) need review from both.
+Shared files (`CLAUDE.md`, `SPEC.md`, root config, CI) are owned by noam-lev.
 
-Cross-side changes: if your work needs a change on the other side (for example a new Port or a change to the recipe type that the UI consumes), open a small PR for the interface first and let the owner review it, rather than editing their code inside a feature PR.
+Cross-side changes: if your work needs a change on the other side (for example a new Port or a change to the recipe type that the UI consumes), open a small PR for the interface first and tell the owner about it (and in the agent log), rather than editing their code inside a feature PR.
 
 ## Branches and PRs
 
 - `dev` is the default and integration branch. `main` is the stable branch.
-- Flow: `feature/<short-name>` (or `fix/...`) branched from `dev` -> PR into `dev` -> after review and green CI, merge. `dev` -> `main` by PR when a stable point is reached.
-- No direct pushes to `dev` or `main`. Every PR needs 1 approving review from the other developer.
+- Flow: a branch from `dev` named by the rules below -> PR into `dev` -> after review and green CI, merge. `dev` -> `main` by PR when a stable point is reached.
+- **Branch names must say what the branch does:** `<type>/<area>-<what>`, English, lowercase, kebab-case.
+  - `type`: `feature`, `fix`, `refactor`, `docs`, `chore` (config, CI, dependencies), `content` (recipes only).
+  - `area`: `core`, `content`, `adapters`, `tools`, `app`, `i18n`, `tokens`, `ci`, `repo` (repo-wide).
+  - Examples: `feature/core-unit-conversion`, `fix/app-timer-bar-rtl`, `content/shakshuka-quick`, `chore/ci-node-version`.
+  - Not allowed: generic or tool-generated names such as `claude/...`, `test`, `wip`, `patch-1`, `my-branch`. AI agents must rename or create the branch by these rules before pushing.
+  - Delete the branch after its PR is merged.
+- No direct pushes to `dev` or `main`; everything goes through a PR with green CI.
+- **Reviews:** noam-lev's PRs are not reviewed by shoham717. Never request her review on them; noam merges his own PRs. Who reviews shoham717's PRs is up to her.
 - Keep PRs small and on one side when possible. Describe what changed, why, and how it was tested.
 - Every PR into `dev` adds an entry to [docs/AGENT_LOG.md](docs/AGENT_LOG.md) (see below).
 - A new decision goes into SPEC.md §13 (decision log) with a date, in the same PR. Don't leave decisions only in chat.

@@ -1,8 +1,8 @@
 # Code owners for courty. Later lines win over earlier ones.
 # Reviewers listed here are requested automatically on PRs that touch these paths.
 
-# Shared files: both developers.
-*                       @noam-lev @shoham717
+# Shared files: noam-lev. (noam-lev's PRs are not reviewed by shoham717.)
+*                       @noam-lev
 
 # Backend / logic / content side (noam-lev)
 /packages/core/         @noam-lev
