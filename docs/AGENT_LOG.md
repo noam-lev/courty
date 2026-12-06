@@ -15,6 +15,14 @@ Template:
 
 ---
 
+## 2026-12-06 · Units and amount formatting (B06) · [PR #19](https://github.com/noam-lev/courty/pull/19)
+- **By:** noam-lev (Claude Code)
+- **What:** `backend/core/src/units.ts` adds `displayAmount(amount, unit, ingredient, system = "metric")`, which turns a stored amount (g, ml, piece) into `{ quantity, unit, value }`. Pieces keep kitchen fractions (0.25 shows "¼", 1.5 shows "1½"). Metric rounds like a recipe and switches to kg/l from 1000. Weights under 2 g become `pinch` (empty quantity). US mode gives tsp, tbsp and cup, converting weights through `densityGPerMl`; with no density a weight stays in grams. New optional `Ingredient.cupMode` (`tablespoon_based` for butter-like items). Also exports `toMl` and `toGrams`.
+- **Added/changed:** `backend/core/src/units.ts`, `units.test.ts`, `schema.ts` (optional `cupMode`), `index.ts`, `docs/TASKS.md`.
+- **Notes for the other side:** `DisplayUnit` is a key, not text: `g kg ml l tsp tbsp cup pinch piece`. Please add translated labels (he/en, with plurals; `piece` and the quantity-less `pinch` read as "a pinch of X") in `frontend/i18n`, and replace the local `formatAmount` in `lib/format.ts` (PR #17) with `displayAmount`. Ingredient name plurals ("lemons") are not handled here. A unit system setting in the UI is optional for v1 (default `metric`). No new dependencies.
+
+---
+
 ## 2026-12-06 · Cooking mode with step cards and timers (F04, F05) · [PR #17](https://github.com/noam-lev/courty/pull/17)
 - **By:** Shoham717 (Claude Code)
 - **What:** "Let's cook" now opens cooking mode at `/recipe/[id]`: an opening card "what to put on the counter" (equipment from the steps, ingredients with amounts), then one card per step in the same swipeable deck (right is next, left is previous). Top bar with back, "step 3 of 6", steps left, progress bar. Each instruction line gets its own row with a green dot; the step title shows only when present. Steps with a timer get a start button; active timers sit in a fixed bar, store `endsAt` and are saved through the `Storage` Port, a finished timer stays until dismissed. The screen stays awake through `ScreenAwake` while cooking. Last step ends with "Done, enjoy".
@@ -26,6 +34,8 @@ Template:
 - **What:** The card waiting on the right is now invisible at rest, so no leftover of the previous card shows at the page edge, and the app shell clips overflow so the page cannot scroll sideways. Twemoji now loads as SVG (was a 72px PNG scaled up, which looked pixelated). The search field row has a fixed height so opening search no longer shifts the deck, and the browser focus outline is gone. Search is still UI only until L01.
 - **Added/changed:** `frontend/app` (`app/_layout.tsx`, `app/index.tsx`, `src/lib/deck.ts`, `src/lib/twemoji.ts` and its test).
 - **Notes for the other side:** None. No new dependencies. Cook mode untouched.
+
+---
 
 ## 2026-12-06 · Image references, decisions on navigation, translation and timers · [PR #18](https://github.com/noam-lev/courty/pull/18)
 - **By:** noam-lev (Claude Code)

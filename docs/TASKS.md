@@ -18,6 +18,7 @@ Sizes are guesses: S = days, M = about a week, L = two weeks or more.
 |---|---|---|---|
 | T01 | pnpm + TypeScript + vitest scaffold, CI | B | #4 |
 | T02 | Recipe/ingredient/card types (zod), Ports, timer helpers, language fallback, in-memory repository with sample data | B | #5 |
+| B06 | Units and amount formatting: `displayAmount(amount, unit, ingredient, system)` in `backend/core` (fractions, kg/l, pinch, US cups/spoons via density) | B | #19 |
 | T03 | Split into `backend/` and `frontend/`, CODEOWNERS | B | #5 |
 | B03 | Web adapters in `backend/adapters/web`: `Storage` (localStorage), `ScreenAwake` (Wake Lock API), `Notifier` (no-op) | B | #9 |
 | B01 | Meal suggestion logic: `suggestMeal(repo, cards, seenIds)` in `backend/core` | B | #8 |
@@ -60,7 +61,6 @@ Read `CLAUDE.md`, this file, the newest `AGENT_LOG.md` entries and `frontend/ui-
 |---|---|---|---|
 | B04 | `backend/tools/validate` and a CI step | M | Content checks already run in `backend/content` tests (B02); move them here and add a CI step |
 | B05 | Importer, first for pasted text and URL: crawler that reads Schema.org Recipe, falls back to a language model; output is a draft in the template, reviewed by a person | L | Needs a model decision (open) |
-| B06 | Unit and weight/volume conversion, amount formatting | M | Needed by recipe screens; unit tests required. **On hold until noam approves the image plan (PR for F09)** |
 
 ## Later
 
