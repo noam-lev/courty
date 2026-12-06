@@ -12,9 +12,10 @@ times:
   cook_min: 50
   total_min: 65
 effort: elaborate
-tags: [gluten-free, kosher, meat, high-protein, one-pan]
+tags: [gluten-free, kosher, meat, high-protein, one-pan, dinner]
 allergens: []
 servings: 4
+image: twemoji:1f954
 ingredients:
   - { ref: chicken-thigh, amount: 1000, unit: g, note: { he: עם עור ועצם, en: skin-on, bone-in } }
   - { ref: potato, amount: 6, unit: piece }

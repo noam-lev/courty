@@ -12,9 +12,10 @@ times:
   cook_min: 40
   total_min: 55
 effort: elaborate
-tags: [vegan, vegetarian, gluten-free, kosher, parve, one-pan]
+tags: [vegan, vegetarian, gluten-free, kosher, parve, one-pan, lunch, dinner]
 allergens: []
 servings: 4
+image: twemoji:1f966
 ingredients:
   - { ref: sweet-potato, amount: 2, unit: piece }
   - { ref: zucchini, amount: 2, unit: piece }

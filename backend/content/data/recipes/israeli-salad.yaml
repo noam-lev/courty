@@ -12,9 +12,10 @@ times:
   cook_min: 0
   total_min: 10
 effort: quick
-tags: [vegan, vegetarian, gluten-free, kosher, parve, no-cook]
+tags: [vegan, vegetarian, gluten-free, kosher, parve, no-cook, lunch, dinner]
 allergens: []
 servings: 2
+image: twemoji:1f345
 ingredients:
   - { ref: tomato, amount: 3, unit: piece }
   - { ref: cucumber, amount: 3, unit: piece }

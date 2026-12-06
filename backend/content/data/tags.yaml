@@ -42,3 +42,16 @@
   kind: style
   derived: false
   names: { he: כלי אחד, en: One pan }
+# Meal of the day. Set by hand. The home screen uses them with a card's `require_tags` to follow the time of day.
+- id: breakfast
+  kind: meal
+  derived: false
+  names: { he: ארוחת בוקר, en: Breakfast }
+- id: lunch
+  kind: meal
+  derived: false
+  names: { he: ארוחת צהריים, en: Lunch }
+- id: dinner
+  kind: meal
+  derived: false
+  names: { he: ארוחת ערב, en: Dinner }

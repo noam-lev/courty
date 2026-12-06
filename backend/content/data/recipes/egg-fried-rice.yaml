@@ -12,9 +12,10 @@ times:
   cook_min: 9
   total_min: 14
 effort: quick
-tags: [vegetarian, kosher, parve]
+tags: [vegetarian, kosher, parve, lunch, dinner]
 allergens: [eggs, soy, gluten]
 servings: 2
+image: twemoji:1f35a
 ingredients:
   - { ref: cooked-rice, amount: 400, unit: g, note: { he: עדיף אורז מאתמול, en: day-old rice works best } }
   - { ref: egg, amount: 2, unit: piece }

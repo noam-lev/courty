@@ -12,9 +12,10 @@ times:
   cook_min: 15
   total_min: 20
 effort: medium
-tags: [vegan, vegetarian, kosher, parve]
+tags: [vegan, vegetarian, kosher, parve, lunch, dinner]
 allergens: [gluten]
 servings: 2
+image: twemoji:1f35d
 ingredients:
   - { ref: water, amount: 2000, unit: ml, note: { he: לבישול הפסטה, en: for cooking the pasta } }
   - { ref: salt, amount: 15, unit: g, note: { he: למי הבישול, en: for the pasta water } }

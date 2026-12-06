@@ -12,9 +12,10 @@ times:
   cook_min: 22
   total_min: 27
 effort: medium
-tags: [vegan, vegetarian, gluten-free, kosher, parve, one-pan]
+tags: [vegan, vegetarian, gluten-free, kosher, parve, one-pan, lunch, dinner]
 allergens: []
 servings: 3
+image: twemoji:1f372
 ingredients:
   - { ref: olive-oil, amount: 30, unit: ml }
   - { ref: onion, amount: 1, unit: piece }

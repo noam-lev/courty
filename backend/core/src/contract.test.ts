@@ -56,6 +56,15 @@ describe("in-memory repository", () => {
   });
 });
 
+describe("step title", () => {
+  it("is optional and needs a language when present", () => {
+    const withTitle = { ...sampleRecipes[0], steps: [{ ...sampleRecipes[0]!.steps[0], title: { he: "מחממים", en: "Heat up" } }] };
+    expect(RecipeSchema.safeParse(withTitle).success).toBe(true);
+    expect(RecipeSchema.safeParse({ ...withTitle, steps: [{ ...withTitle.steps[0], title: {} }] }).success).toBe(false);
+    expect(RecipeSchema.safeParse(sampleRecipes[0]).success).toBe(true);
+  });
+});
+
 describe("getIngredients", () => {
   it("returns the known ingredients in one call and skips unknown ids", async () => {
     const repo = createInMemoryRecipeRepository(sampleRecipes, sampleIngredients);

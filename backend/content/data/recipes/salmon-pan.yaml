@@ -12,9 +12,10 @@ times:
   cook_min: 15
   total_min: 20
 effort: medium
-tags: [gluten-free, kosher, parve, high-protein, one-pan]
+tags: [gluten-free, kosher, parve, high-protein, one-pan, lunch, dinner]
 allergens: [fish]
 servings: 2
+image: twemoji:1f41f
 ingredients:
   - { ref: salmon-fillet, amount: 400, unit: g, note: { he: שתי מנות עם עור, en: two skin-on portions } }
   - { ref: olive-oil, amount: 15, unit: ml }

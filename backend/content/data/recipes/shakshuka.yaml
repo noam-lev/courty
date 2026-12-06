@@ -12,9 +12,10 @@ times:
   cook_min: 20
   total_min: 25
 effort: medium
-tags: [vegetarian, gluten-free, kosher, parve, one-pan]
+tags: [vegetarian, gluten-free, kosher, parve, one-pan, breakfast, lunch, dinner]
 allergens: [eggs]
 servings: 2
+image: twemoji:1f958
 ingredients:
   - { ref: olive-oil, amount: 30, unit: ml }
   - { ref: onion, amount: 1, unit: piece }

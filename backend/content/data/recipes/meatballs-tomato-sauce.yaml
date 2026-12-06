@@ -12,9 +12,10 @@ times:
   cook_min: 35
   total_min: 55
 effort: elaborate
-tags: [kosher, meat, high-protein]
+tags: [kosher, meat, high-protein, dinner]
 allergens: [eggs, gluten]
 servings: 4
+image: twemoji:1f356
 ingredients:
   - { ref: ground-beef, amount: 500, unit: g }
   - { ref: onion, amount: 1, unit: piece }

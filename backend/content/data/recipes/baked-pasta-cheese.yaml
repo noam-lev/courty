@@ -12,9 +12,10 @@ times:
   cook_min: 35
   total_min: 50
 effort: elaborate
-tags: [vegetarian, kosher, dairy]
+tags: [vegetarian, kosher, dairy, lunch, dinner]
 allergens: [gluten, milk]
 servings: 4
+image: twemoji:1f9c0
 ingredients:
   - { ref: water, amount: 3000, unit: ml, note: { he: לבישול הפסטה, en: for cooking the pasta } }
   - { ref: salt, amount: 20, unit: g, note: { he: רובו למי הבישול, en: mostly for the pasta water } }

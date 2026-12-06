@@ -12,9 +12,10 @@ times:
   cook_min: 5
   total_min: 8
 effort: quick
-tags: [vegetarian, gluten-free, kosher, dairy, high-protein]
+tags: [vegetarian, gluten-free, kosher, dairy, high-protein, breakfast, lunch, dinner]
 allergens: [eggs, milk]
 servings: 1
+image: twemoji:1f373
 ingredients:
   - { ref: egg, amount: 2, unit: piece }
   - { ref: grated-yellow-cheese, amount: 30, unit: g }

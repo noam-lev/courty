@@ -99,7 +99,7 @@ describe("recipes", () => {
   });
 
   it.each(recipes.map((r) => [r.id, r]))("%s: text in both languages", (_id, r) => {
-    const texts = [r.title, ...r.steps.map((s) => s.text), ...r.steps.map((s) => s.timer?.label), ...r.ingredients.map((i) => i.note)];
+    const texts = [r.title, ...r.steps.map((s) => s.title), ...r.steps.map((s) => s.text), ...r.steps.map((s) => s.timer?.label), ...r.ingredients.map((i) => i.note)];
     expect(texts.every(bothLanguages)).toBe(true);
   });
 
@@ -129,6 +129,34 @@ describe("recipes", () => {
       // SPEC 7.2 default: easy up to 15 minutes, quick up to 30, elaborate beyond.
       const expected = r.times.totalMin <= 15 ? "quick" : r.times.totalMin <= 30 ? "medium" : "elaborate";
       expect(r.effort).toBe(expected);
+    }
+  });
+});
+
+describe("illustrations and meals", () => {
+  it.each(recipes.map((r) => [r.id, r]))("%s: image follows the twemoji convention", (_id, r) => {
+    expect(r.image === null || /^twemoji:[0-9a-f]+(-[0-9a-f]+)*$/.test(r.image)).toBe(true);
+  });
+
+  it("every recipe has at least one meal tag", () => {
+    const mealIds = new Set(tags.filter((t) => t.kind === "meal").map((t) => t.id));
+    expect(recipes.filter((r) => !r.tags.some((t) => mealIds.has(t))).map((r) => r.id)).toEqual([]);
+  });
+
+  // The home screen follows the time of day with `requireTags: [meal]` on each card.
+  const repo = createInMemoryRecipeRepository(recipes, ingredients);
+  const cardFor = (meal: string, card: (typeof sampleCards)[number]) => ({ ...card, query: { ...card.query, requireTags: [meal] } });
+
+  it.each(["lunch", "dinner"])("every card has at least three %s candidates", async (meal) => {
+    for (const card of sampleCards) {
+      expect((await repo.listForCard(cardFor(meal, card), { limit: 100 })).length, `${meal}/${card.id}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("breakfast has candidates for the easy and fast cards (no elaborate breakfast yet, the app shows an empty state)", async () => {
+    for (const id of ["easy", "fast"]) {
+      const card = sampleCards.find((c) => c.id === id)!;
+      expect((await repo.listForCard(cardFor("breakfast", card), { limit: 100 })).length, id).toBeGreaterThanOrEqual(3);
     }
   });
 });
