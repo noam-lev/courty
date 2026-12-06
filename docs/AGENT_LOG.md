@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · GitHub Pages deploy workflow · PR #TBD
+- **By:** noam-lev (Claude Code)
+- **What:** `.github/workflows/pages.yml` builds the Expo web export (`pnpm --filter @courty/app export:web`) on every push to `dev` and publishes it to GitHub Pages at `/courty/`. Without it Pages only served the repo files as they are, and nothing there is a website. Checked locally: the export builds and its `index.html` uses the `/courty` base path.
+- **Added/changed:** `.github/workflows/pages.yml`.
+- **Notes for the other side:** None needed in the app. Deep links such as `/courty/about` work because the workflow copies `index.html` to `404.html`. One-time step for noam: Settings, Pages, Source: GitHub Actions.
+
 ## 2026-12-06 · Expo app scaffold, i18n and theme (F01, start of F02) · [PR #13](https://github.com/noam-lev/courty/pull/13)
 - **By:** Shoham717 (Claude Code)
 - **What:** First slice of the real app. Expo + react-native-web app in `frontend/app` with Expo Router and a root layout that injects the Ports (real content from `@courty/content` through the in-memory repository, web `Storage`, `ScreenAwake`, `Notifier`). Light/dark theme from `@courty/ui-tokens`, Secular One and Varela Round loaded, home placeholder with the time-of-day greeting, About screen with the Twemoji credit and a language switch. New package `@courty/i18n` (`frontend/i18n`): he + en JSON, device language with a saved preference (Storage port), RTL through the document direction and logical styles.
