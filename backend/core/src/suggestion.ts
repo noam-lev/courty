@@ -17,6 +17,12 @@ export interface MealSuggestion {
 }
 
 /**
+ * How many candidates to ask the repository for per card. A bounded number keeps this working against a real
+ * database (no "load everything", and `Infinity` does not survive JSON). The repository returns them in random order.
+ */
+const CANDIDATE_LIMIT = 30;
+
+/**
  * Meal suggestion: one recipe per card, and the recipes in one set are always different from each other,
  * even when cards overlap (for example "fast" also matches some "easy" recipes).
  * Recipes in `seenIds` are skipped. When a card has nothing unseen left, it falls back to a seen recipe (`recycled`).
@@ -32,8 +38,8 @@ export async function suggestMeal(
     cards.map(async (card, index) => ({
       card,
       index,
-      unseen: await repo.listForCard(card, { excludeIds: [...seen], limit: Infinity }),
-      all: await repo.listForCard(card, { limit: Infinity }),
+      unseen: await repo.listForCard(card, { excludeIds: [...seen], limit: CANDIDATE_LIMIT }),
+      all: await repo.listForCard(card, { limit: CANDIDATE_LIMIT }),
     })),
   );
 

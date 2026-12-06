@@ -19,7 +19,7 @@ Template:
 - **By:** noam-lev (Claude Code)
 - **What:** `suggestMeal(repo, cards, seenIds)` in `backend/core`: one recipe per card, always three different recipes in a set (even when cards overlap), and recipes already seen are skipped. When a card has nothing unseen left it shows a seen recipe and marks it `recycled`.
 - **Added/changed:** `backend/core/src/suggestion.ts`, `suggestion.test.ts`, export in `index.ts`, `docs/TASKS.md` (B01 done).
-- **Notes for the other side:** Use it for the "meal suggestion" tab (F03). Keep the returned `seenIds` in memory or in `Storage` and pass it back when the user taps "three new ones". `picks[i].recipe` is null when a card has no recipes at all, so show an empty state. No new dependencies, no Port changes.
+- **Notes for the other side:** Use it for the "meal suggestion" tab (F03). Keep the returned `seenIds` in memory or in `Storage` and pass it back when the user taps "three new ones". `picks[i].recipe` is null when a card has no recipes at all, so show an empty state. No new dependencies. Port change (additive): `RecipeRepository.getIngredients(ids)` fetches several ingredients in one call, so screens should use it instead of one `getIngredient` per ingredient. Suggestion asks the repository for at most 30 candidates per card, so it keeps working when the data lives in a database.
 
 ## 2026-12-06 · Task board and V1 decisions · [PR #6](https://github.com/noam-lev/courty/pull/6)
 - **By:** noam-lev (Claude Code)

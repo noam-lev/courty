@@ -13,6 +13,9 @@ export function createInMemoryRecipeRepository(
     async getIngredient(id) {
       return ingredients.find((i) => i.id === id) ?? null;
     },
+    async getIngredients(ids) {
+      return ingredients.filter((i) => ids.includes(i.id));
+    },
     async listForCard(card: Card, options = {}) {
       const { effort, maxTotalMin, requireTags } = card.query;
       const excluded = new Set(options.excludeIds ?? []);
