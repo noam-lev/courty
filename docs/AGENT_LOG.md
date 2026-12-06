@@ -21,6 +21,12 @@ Template:
 - **Added/changed:** `.github/workflows/pages.yml`.
 - **Notes for the other side:** None needed in the app. Deep links such as `/courty/about` work because the workflow copies `index.html` to `404.html`. One-time step for noam: Settings, Pages, Source: GitHub Actions.
 
+## 2026-12-06 · Home screen with the swipeable card deck (F03) · [PR #14](https://github.com/noam-lev/courty/pull/14)
+- **By:** Shoham717 (Claude Code)
+- **What:** The real home screen. Greeting by the device hour, three suggestions (easy, fast, elaborate) from `suggestMeal` with `requireTags: [mealForHour()]`, shown as the stacked deck from DESIGN.md: swipe right or arrow right is next, left is previous, everything follows the finger, circular, with next/previous buttons and dots. "Three other options" passes `seenIds` back. Round search button opens the search field in place of the title (no action until L01). `recipe: null` shows an empty state. "Let's cook" opens a placeholder recipe route until F04.
+- **Added/changed:** `frontend/app` (`CardDeck`, `Icon`, `features/home`, `lib/deck`, `lib/twemoji`, `app/index.tsx`, `app/recipe/[id].tsx`), `frontend/i18n` (card, home, recipe keys, plural forms in he and en), `docs/TASKS.md` (F03 done).
+- **Notes for the other side:** Stacked on [PR #13](https://github.com/noam-lev/courty/pull/13) (this PR targets that branch and retargets to `dev` when #13 merges). No new dependencies. No `backend/` changes. Twemoji images load from the jsDelivr CDN at runtime (`lib/twemoji.ts`); say if you would rather ship them with the app for offline use. Breakfast "elaborate" has no recipe yet, so that card shows the empty state.
+
 ## 2026-12-06 · Expo app scaffold, i18n and theme (F01, start of F02) · [PR #13](https://github.com/noam-lev/courty/pull/13)
 - **By:** Shoham717 (Claude Code)
 - **What:** First slice of the real app. Expo + react-native-web app in `frontend/app` with Expo Router and a root layout that injects the Ports (real content from `@courty/content` through the in-memory repository, web `Storage`, `ScreenAwake`, `Notifier`). Light/dark theme from `@courty/ui-tokens`, Secular One and Varela Round loaded, home placeholder with the time-of-day greeting, About screen with the Twemoji credit and a language switch. New package `@courty/i18n` (`frontend/i18n`): he + en JSON, device language with a saved preference (Storage port), RTL through the document direction and logical styles.

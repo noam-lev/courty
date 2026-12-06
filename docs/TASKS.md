@@ -24,6 +24,7 @@ Sizes are guesses: S = days, M = about a week, L = two weeks or more.
 | F08 | Design language and UI tokens: `frontend/ui-tokens` (`DESIGN.md`, colors light/dark, fonts, radius, spacing, card deck) | F | #7 |
 | B07 | Backend items asked for by the frontend agent in PR #7: optional step `title`, `twemoji:` image convention, meal tags (`breakfast`/`lunch`/`dinner`), design decisions in SPEC | B | #11 |
 | F01 | Expo app in `frontend/app` (react-native-web, Expo Router), light/dark theme from tokens, fonts, home placeholder with greeting by time of day, About screen with Twemoji credit, Pages base path `/courty` | F | #13 |
+| F03 | Home screen: stacked swipeable deck of three suggestions for the meal of the hour, "three new ones" with `seenIds`, search button (UI only until L01), light/dark. Includes a placeholder `/recipe/[id]` route until F04 | F | #14 |
 | B02 | Content seed in `backend/content`: ingredients, tags, allergens, equipment, glossary, 21 recipes | B | #10 |
 
 ## Ready: frontend (shoham717)
@@ -33,7 +34,6 @@ Build against `@courty/core`: `createInMemoryRecipeRepository(sampleRecipes, sam
 | ID | Task | Size | Notes |
 |---|---|---|---|
 | F02 | `frontend/i18n`: he + en JSON, language by device with a saved preference, RTL via logical styles | M | CLAUDE.md rules 3 and 4; lint rule against hardcoded text and `left`/`right`. **Started in #13** (package, language switch on About, `check-rules` lint); strings grow with each screen |
-| F03 | Meal suggestion tab: three cards (easy, fast, elaborate), button for three new ones | M | Use `suggestMeal` from `@courty/core` (B01, done); keep `seenIds` and pass it back on "three new ones" |
 | F04 | Recipe screen: ingredients, step-by-step cooking mode, "what to put on the counter" opening card | M | Uses sample recipes |
 | F05 | Timers in a step, with a fixed active-timers bar. Timers store `endsAt` | M | Persist with the `Storage` Port once B03 exists |
 | F06 | Guest mode, structured so sign-in can be added later: all user data goes through a `UserRepository`-style interface, tabs such as "My favorites" read local data when the user is a guest | M | Interface PR first (see rule 4); guest favorites are local only |
