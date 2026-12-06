@@ -47,9 +47,9 @@ export const colors: Record<ColorScheme, Palette> = {
   },
 };
 
-/** One rounded family for headings and body (supports Hebrew and English). */
+/** Fonts (both support Hebrew and English). Bold headings, soft rounded body. */
 export const fonts = {
-  heading: 'Varela Round',
+  heading: 'Secular One',
   body: 'Varela Round',
 } as const;
 
@@ -102,3 +102,22 @@ export function mealForHour(hour: number): Meal {
   if (hour >= 11 && hour < 17) return 'lunch';
   return 'dinner';
 }
+
+/**
+ * Card deck: cards lie on top of each other, the ones underneath peek out on
+ * the left. Swiping the top card from right to left (or "next") sends it off
+ * to the left and reveals the card below; swiping left to right brings the
+ * previous card back. Used on the home screen and in cooking mode.
+ */
+export const deck = {
+  /** How many cards peek out under the top card. */
+  peek: 3,
+  /** Horizontal offset per card underneath, in points (toward the left). */
+  peekOffset: 12,
+  /** Rotation per card underneath, in degrees (counterclockwise). */
+  peekRotate: -2.5,
+  /** Drag distance that flips a card, in points. */
+  swipeThreshold: 60,
+  /** Flip animation duration, in milliseconds. */
+  durationMs: 380,
+} as const;
