@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Cooking mode with step cards and timers (F04, F05) · [PR #17](https://github.com/noam-lev/courty/pull/17)
+- **By:** Shoham717 (Claude Code)
+- **What:** "Let's cook" now opens cooking mode at `/recipe/[id]`: an opening card "what to put on the counter" (equipment from the steps, ingredients with amounts), then one card per step in the same swipeable deck (right is next, left is previous). Top bar with back, "step 3 of 6", steps left, progress bar. Each instruction line gets its own row with a green dot; the step title shows only when present. Steps with a timer get a start button; active timers sit in a fixed bar, store `endsAt` and are saved through the `Storage` Port, a finished timer stays until dismissed. The screen stays awake through `ScreenAwake` while cooking. Last step ends with "Done, enjoy".
+- **Added/changed:** `frontend/app` (`features/cook/*`, `lib/format.ts`, `app/recipe/[id].tsx`, `Icon` fix for RTL), `frontend/i18n` (`cook.*` keys with Hebrew plurals, he + en), `docs/TASKS.md` (F04, F05 done).
+- **Notes for the other side:** No new dependencies, no `backend/` changes. Equipment names come through `services.equipment` (the composition root reads `@courty/content`). Amounts show metric only (g, ml, pieces) until B06 (unit conversion and formatting) exists; swap `formatAmount` for it then. `Notifier` is called with `scheduleTimerEnd`/`cancel` but is a no-op in v1, so timers only alert inside the app.
+
 ## 2026-12-06 · Home screen visual fixes: deck edge, sharp images, search field · [PR #16](https://github.com/noam-lev/courty/pull/16)
 - **By:** Shoham717 (Claude Code)
 - **What:** The card waiting on the right is now invisible at rest, so no leftover of the previous card shows at the page edge, and the app shell clips overflow so the page cannot scroll sideways. Twemoji now loads as SVG (was a 72px PNG scaled up, which looked pixelated). The search field row has a fixed height so opening search no longer shifts the deck, and the browser focus outline is gone. Search is still UI only until L01.

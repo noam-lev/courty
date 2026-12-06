@@ -41,7 +41,7 @@ export function Icon({ name, color, size = 22 }: { name: IconName | PhysicalIcon
     const side = size * 0.55;
     const pointsRight = name === "chevron-right";
     return (
-      <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
+      <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center", direction: "ltr" }}>
         <View
           style={{
             width: side,
