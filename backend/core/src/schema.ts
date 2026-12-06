@@ -22,7 +22,7 @@ export type Effort = z.infer<typeof EffortSchema>;
 
 const IdSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "kebab-case id");
 
-/** Tag and allergen ids come from files in packages/content. */
+/** Tag and allergen ids come from files in backend/content. */
 export const TagIdSchema = IdSchema;
 export const AllergenIdSchema = IdSchema;
 
