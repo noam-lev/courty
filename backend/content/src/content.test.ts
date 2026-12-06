@@ -189,3 +189,18 @@ describe("meal suggestion over the real catalog", () => {
     expect(new Set(seenIds).size).toBe(15);
   });
 });
+
+describe("plural names", () => {
+  const countedInPieces = new Set(
+    recipes.flatMap((r) => r.ingredients.filter((l) => l.unit === "piece").map((l) => l.ref)),
+  );
+  it.each([...countedInPieces])("%s is counted in pieces, so it has a plural in both languages", (id) => {
+    const plural = ingredientById.get(id)?.plural;
+    expect(plural?.he, `${id} plural he`).toBeTruthy();
+    expect(plural?.en, `${id} plural en`).toBeTruthy();
+  });
+  it("only ingredients counted in pieces carry a plural", () => {
+    const extra = ingredients.filter((i) => i.plural && !countedInPieces.has(i.id)).map((i) => i.id);
+    expect(extra).toEqual([]);
+  });
+});

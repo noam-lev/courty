@@ -1,4 +1,5 @@
-import type { Ingredient, Unit } from "./schema";
+import { resolveText } from "./language";
+import type { Ingredient, Language, Unit } from "./schema";
 
 // Unit conversion and amount formatting (SPEC.md 7.4). Amounts are stored in one internal metric unit
 // (g, ml, piece); this turns them into what a cook expects to read. Pure functions, no UI text:
@@ -127,4 +128,18 @@ export function displayAmount(
     if (ml !== null) return usVolume(ml, ingredient?.cupMode);
   }
   return metric(amount, unit);
+}
+
+/**
+ * The ingredient name to show next to a displayed amount, in the right number: up to 1 (including ¼ and ½)
+ * is singular, above 1 is plural. Ingredients without a `plural` (flour, oil) always use their name.
+ * Takes the `value` from `displayAmount`, so the text and the name always agree.
+ */
+export function ingredientNameFor(
+  ingredient: Pick<Ingredient, "names" | "plural">,
+  value: number,
+  lang: Language,
+): string {
+  const form = value > 1 && ingredient.plural ? ingredient.plural : ingredient.names;
+  return resolveText(form, lang).text;
 }
