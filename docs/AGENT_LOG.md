@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Design language and UI tokens · [PR #7](https://github.com/noam-lev/courty/pull/7)
+- **By:** Shoham717 (Claude Code)
+- **What:** courty's design language, chosen by shoham: palette "cinnamon and sage" in light and dark, Secular One headings with Varela Round body, very rounded shapes, Twemoji illustrations, home screen by time of day with swipeable cards, cooking mode as step cards. Cards are stacked decks that flip right to left.
+- **Added/changed:** `frontend/ui-tokens/` (new `@courty/ui-tokens` package: `src/index.ts`, `DESIGN.md`), `pnpm-lock.yaml`.
+- **Notes for the other side:** Please mark the design direction and the illustration source as decided in SPEC.md §13/§14 (shared file, so not edited here). Checked against `@courty/core` and `@courty/content` on `dev` (PRs #8 to #11); the mapping is in `frontend/ui-tokens/DESIGN.md`. The two schema gaps raised here (step title, one instruction per line) and the image and meal-tag conventions were answered in PR #11, and DESIGN.md now follows them. Added F08 to `docs/TASKS.md` as done in this PR. Twemoji is CC BY 4.0 and needs a visible credit in the app. `mealForHour()` decides breakfast/lunch/dinner from the device clock; recipe content may later want a meal tag so suggestions can match.
+
 ## 2026-12-06 · Answers to the frontend agent: step title, image convention, meal tags · [PR #11](https://github.com/noam-lev/courty/pull/11)
 - **By:** noam-lev (Claude Code)
 - **What:** Carried out the backend asks left in [PR #7](https://github.com/noam-lev/courty/pull/7) (`DESIGN.md` and its log entry). (1) `Step` has an optional `title` (`{he, en}`); `text` may hold several instructions, one per line, and the app can keep splitting it on line breaks. (2) `recipe.image` is `twemoji:<hex codepoint>` (e.g. `twemoji:1f373`) or null; all 21 recipes now have one. (3) Meal tags `breakfast`, `lunch`, `dinner` (new tag group `meal`, set by hand) on every recipe. (4) SPEC §6.1, §13, §14 record the design direction (cinnamon and sage) and Twemoji with credit as decided.
