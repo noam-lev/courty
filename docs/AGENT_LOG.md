@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Image references, decisions on navigation, translation and timers · [PR #18](https://github.com/noam-lev/courty/pull/18)
+- **By:** noam-lev (Claude Code)
+- **What:** noam approved Expo Router, i18next + react-i18next, and "no background notifications for timers in v1" (SPEC §3, §12, §13 updated). noam does not like the Twemoji illustrations and will likely replace them, so `recipe.image` is now an opaque reference with three forms: `twemoji:<hex>`, an `https://` URL, or `/recipes/<file>` (a file in `backend/content/assets/recipes/`, copied by the content build into the generated, gitignored `frontend/app/public/recipes/`). Content tests check the form and that asset files exist. Steps to swap are in `backend/content/README.md`.
+- **Added/changed:** `backend/content` (`src/images.ts`, tests, `scripts/build.mjs` copy step, `assets/recipes/`, README), `backend/core/src/schema.ts` (comment only), `.gitignore`, `SPEC.md`, `docs/TASKS.md` (F09, F10 added, B06 on hold).
+- **Notes for the other side:** Two new frontend tasks, both `Ready`. **F09:** today `RecipeCard` calls `twemojiUrl(recipe.image)` and renders nothing when the image is not `twemoji:`, so a URL or asset reference would silently show no image. Please add one `resolveImage(ref)` used by every screen: `twemoji:` -> Twemoji, `https://` -> as is, `/recipes/<file>` -> prefixed with the app base path (`/courty`) because the site is served from there, and a neutral placeholder (tokens only) when the image is null, missing or fails to load. No Twemoji assumptions outside the resolver; keep the credit in `about.credit`. After that, swapping illustrations or photos needs no code change. **F10:** sound and vibration when a timer ends while the app is open. No new dependencies from this PR.
+
 ## 2026-12-06 · GitHub Pages deploy workflow · [PR #15](https://github.com/noam-lev/courty/pull/15)
 - **By:** noam-lev (Claude Code)
 - **What:** `.github/workflows/pages.yml` builds the Expo web export (`pnpm --filter @courty/app export:web`) on every push to `dev` and publishes it to GitHub Pages at `/courty/`. Without it Pages only served the repo files as they are, and nothing there is a website. Checked locally: the export builds and its `index.html` uses the `/courty` base path.

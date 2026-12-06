@@ -38,6 +38,8 @@ Build against `@courty/core`: `createInMemoryRecipeRepository(sampleRecipes, sam
 | F05 | Timers in a step, with a fixed active-timers bar. Timers store `endsAt` | M | Persist with the `Storage` Port once B03 exists |
 | F06 | Guest mode, structured so sign-in can be added later: all user data goes through a `UserRepository`-style interface, tabs such as "My favorites" read local data when the user is a guest | M | Interface PR first (see rule 4); guest favorites are local only |
 | F07 | "How to import a recipe" screen (internal use): explains manual entry and URL import | S | Text only for now; wiring comes with B05 |
+| F09 | One image resolver `resolveImage(ref)` for `recipe.image` (forms in `backend/content/README.md`: `twemoji:`, `https://`, `/recipes/<file>`), used by every screen; add the app base path to `/recipes/...`; a neutral placeholder (tokens only) when the image is null, missing or fails to load. No Twemoji assumptions outside the resolver. The credit text stays in `about.credit` (i18n) | S | Makes swapping illustrations or photos a data-only change. Replaces `lib/twemoji.ts` usage in `RecipeCard` |
+| F10 | Timer end alert while the app is open: sound and vibration (when supported), no background notifications in v1 | S | Decided 2026-12-06. `Notifier` stays a no-op in v1 |
 
 ### Brief for F01 to F05 (from noam, 2026-12-06)
 
@@ -58,7 +60,7 @@ Read `CLAUDE.md`, this file, the newest `AGENT_LOG.md` entries and `frontend/ui-
 |---|---|---|---|
 | B04 | `backend/tools/validate` and a CI step | M | Content checks already run in `backend/content` tests (B02); move them here and add a CI step |
 | B05 | Importer, first for pasted text and URL: crawler that reads Schema.org Recipe, falls back to a language model; output is a draft in the template, reviewed by a person | L | Needs a model decision (open) |
-| B06 | Unit and weight/volume conversion, amount formatting | M | Needed by recipe screens; unit tests required |
+| B06 | Unit and weight/volume conversion, amount formatting | M | Needed by recipe screens; unit tests required. **On hold until noam approves the image plan (PR for F09)** |
 
 ## Later
 
