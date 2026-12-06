@@ -1,7 +1,7 @@
 // Compiles the YAML content in data/ to JSON in dist/ (gitignored). Runs on install, lint and test.
 // Keys are written in snake_case in YAML (as in SPEC.md section 6) and converted to camelCase for the core schemas.
 // Validation against the zod schemas happens in the tests (src/content.test.ts).
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
@@ -61,4 +61,14 @@ mkdirSync(dist, { recursive: true });
 for (const [name, value] of Object.entries(out)) {
   writeFileSync(join(dist, `${name}.json`), JSON.stringify(value, null, 2) + "\n");
 }
+// Image files for recipes (image: /recipes/<file>) are copied into the web app's public folder, which is
+// generated and gitignored. The app serves them as static files, so adding a photo needs no code change.
+const assets = join(root, "assets", "recipes");
+const appRoot = join(root, "..", "..", "frontend", "app");
+if (existsSync(appRoot)) {
+  const appPublic = join(appRoot, "public", "recipes");
+  rmSync(appPublic, { recursive: true, force: true });
+  if (existsSync(assets)) cpSync(assets, appPublic, { recursive: true, filter: (src) => !src.endsWith(".gitkeep") });
+}
+
 console.log(`content: ${recipes.length} recipes, ${ingredients.length} ingredients -> dist/`);

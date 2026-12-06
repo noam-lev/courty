@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   createInMemoryRecipeRepository,
@@ -10,8 +13,11 @@ import {
 import recipeFiles from "../dist/recipeFiles.json";
 import { allergens, equipment, glossary, ingredients, recipes, tags } from "./index";
 import { deriveFromIngredients, MEAT_DAIRY_TAGS } from "./derive";
+import { assetFileName, isValidImageRef } from "./images";
 import recipesJson from "../dist/recipes.json";
 import ingredientsJson from "../dist/ingredients.json";
+
+const assetsDir = join(dirname(fileURLToPath(import.meta.url)), "..", "assets", "recipes");
 
 // Content checks that run before merge. B04 (backend/tools/validate) can take these over.
 
@@ -134,8 +140,10 @@ describe("recipes", () => {
 });
 
 describe("illustrations and meals", () => {
-  it.each(recipes.map((r) => [r.id, r]))("%s: image follows the twemoji convention", (_id, r) => {
-    expect(r.image === null || /^twemoji:[0-9a-f]+(-[0-9a-f]+)*$/.test(r.image)).toBe(true);
+  it.each(recipes.map((r) => [r.id, r]))("%s: image is a valid reference and its asset file exists", (_id, r) => {
+    expect(isValidImageRef(r.image)).toBe(true);
+    const file = assetFileName(r.image);
+    if (file !== null) expect(existsSync(join(assetsDir, file)), `${file} in assets/recipes/`).toBe(true);
   });
 
   it("every recipe has at least one meal tag", () => {
