@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Meal suggestion logic (B01) · PR #TBD
+## 2026-12-06 · Meal suggestion logic (B01) · [PR #8](https://github.com/noam-lev/courty/pull/8)
 - **By:** noam-lev (Claude Code)
 - **What:** `suggestMeal(repo, cards, seenIds)` in `backend/core`: one recipe per card, always three different recipes in a set (even when cards overlap), and recipes already seen are skipped. When a card has nothing unseen left it shows a seen recipe and marks it `recycled`.
 - **Added/changed:** `backend/core/src/suggestion.ts`, `suggestion.test.ts`, export in `index.ts`, `docs/TASKS.md` (B01 done).
