@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · GitHub Pages deploy workflow · [PR #15](https://github.com/noam-lev/courty/pull/15)
+- **By:** noam-lev (Claude Code)
+- **What:** `.github/workflows/pages.yml` builds the Expo web export (`pnpm --filter @courty/app export:web`) on every push to `dev` and publishes it to GitHub Pages at `/courty/`. Without it Pages only served the repo files as they are, and nothing there is a website. Checked locally: the export builds and its `index.html` uses the `/courty` base path.
+- **Added/changed:** `.github/workflows/pages.yml`.
+- **Notes for the other side:** None needed in the app. Deep links such as `/courty/about` work because the workflow copies `index.html` to `404.html`. One-time step for noam: Settings, Pages, Source: GitHub Actions.
+
 ## 2026-12-06 · Home screen with the swipeable card deck (F03) · [PR #14](https://github.com/noam-lev/courty/pull/14)
 - **By:** Shoham717 (Claude Code)
 - **What:** The real home screen. Greeting by the device hour, three suggestions (easy, fast, elaborate) from `suggestMeal` with `requireTags: [mealForHour()]`, shown as the stacked deck from DESIGN.md: swipe right or arrow right is next, left is previous, everything follows the finger, circular, with next/previous buttons and dots. "Three other options" passes `seenIds` back. Round search button opens the search field in place of the title (no action until L01). `recipe: null` shows an empty state. "Let's cook" opens a placeholder recipe route until F04.
