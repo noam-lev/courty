@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Brief for the frontend agent (F01 to F05) · PR #TBD
+## 2026-12-06 · Brief for the frontend agent (F01 to F05) · [PR #12](https://github.com/noam-lev/courty/pull/12)
 - **By:** noam-lev (Claude Code)
 - **What:** Added a short brief to `docs/TASKS.md` with what to emphasize when building the app: a small slice first and an early deploy, data only through injected Ports, empty states, i18n and RTL, design tokens, GitHub Pages base path and workflow, CI, working rules.
 - **Added/changed:** `docs/TASKS.md`.
