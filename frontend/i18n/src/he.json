@@ -1,0 +1,30 @@
+{
+  "app": { "name": "קורטי" },
+  "greeting": {
+    "breakfast": "בוקר טוב",
+    "lunch": "צהריים טובים",
+    "dinner": "ערב טוב"
+  },
+  "question": {
+    "breakfast": "איזו ארוחת בוקר היום?",
+    "lunch": "מה לצהריים?",
+    "dinner": "מה מבשלים הערב?"
+  },
+  "common": {
+    "back": "חזרה",
+    "loading": "רגע, מכינים לך רעיונות"
+  },
+  "home": {
+    "search": "חיפוש",
+    "about": "אודות"
+  },
+  "about": {
+    "title": "אודות",
+    "tagline": "אומרים לך מה לעשות עכשיו, ורק את זה.",
+    "creditTitle": "קרדיטים",
+    "credit": "איורים: Twemoji של Twitter, Inc ושותפים נוספים, רישיון CC BY 4.0",
+    "language": "שפה",
+    "allergenDisclaimer": "מידע על אלרגנים הוא להכוונה בלבד."
+  },
+  "language": { "he": "עברית", "en": "English" }
+}

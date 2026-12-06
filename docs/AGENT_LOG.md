@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Expo app scaffold, i18n and theme (F01, start of F02) · [PR #13](https://github.com/noam-lev/courty/pull/13)
+- **By:** Shoham717 (Claude Code)
+- **What:** First slice of the real app. Expo + react-native-web app in `frontend/app` with Expo Router and a root layout that injects the Ports (real content from `@courty/content` through the in-memory repository, web `Storage`, `ScreenAwake`, `Notifier`). Light/dark theme from `@courty/ui-tokens`, Secular One and Varela Round loaded, home placeholder with the time-of-day greeting, About screen with the Twemoji credit and a language switch. New package `@courty/i18n` (`frontend/i18n`): he + en JSON, device language with a saved preference (Storage port), RTL through the document direction and logical styles.
+- **Added/changed:** `frontend/app/*`, `frontend/i18n/*`, `pnpm-lock.yaml`, `docs/TASKS.md` (F01 done, F02 started).
+- **Notes for the other side:** Choices to confirm (SPEC §3 proposals, not promoted here): **Expo Router** for navigation and **i18next + react-i18next** for strings. New dependencies: expo 58, expo-router, react 19.3, react-native 0.88, react-native-web, react-native-safe-area-context, react-native-screens, expo-font, expo-localization, expo-constants, expo-linking, expo-splash-screen, expo-status-bar, `@expo-google-fonts/secular-one` and `varela-round`, i18next, react-i18next. `experiments.baseUrl` is `/courty` for GitHub Pages; the Pages workflow is a separate PR in `.github/`. `pnpm lint` now also runs `frontend/app/scripts/check-rules.mjs` (no Hebrew literals, no `left`/`right`, no hardcoded JSX text). No `backend/` changes.
+
 ## 2026-12-06 · Brief for the frontend agent (F01 to F05) · [PR #12](https://github.com/noam-lev/courty/pull/12)
 - **By:** noam-lev (Claude Code)
 - **What:** Added a short brief to `docs/TASKS.md` with what to emphasize when building the app: a small slice first and an early deploy, data only through injected Ports, empty states, i18n and RTL, design tokens, GitHub Pages base path and workflow, CI, working rules.

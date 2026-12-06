@@ -1,0 +1,40 @@
+{
+  "name": "@courty/app",
+  "version": "0.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "export:web": "expo export --platform web",
+    "lint": "tsc -p tsconfig.json && node scripts/check-rules.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@courty/adapters-web": "workspace:*",
+    "@courty/content": "workspace:*",
+    "@courty/core": "workspace:*",
+    "@courty/i18n": "workspace:*",
+    "@courty/ui-tokens": "workspace:*",
+    "@expo-google-fonts/secular-one": "^0.4.1",
+    "@expo-google-fonts/varela-round": "^0.4.1",
+    "expo": "^58.1.1",
+    "expo-constants": "~58.0.16",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.17",
+    "expo-localization": "~58.0.5",
+    "expo-router": "~58.0.34",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

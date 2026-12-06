@@ -1,0 +1,30 @@
+{
+  "app": { "name": "Courty" },
+  "greeting": {
+    "breakfast": "Good morning",
+    "lunch": "Good afternoon",
+    "dinner": "Good evening"
+  },
+  "question": {
+    "breakfast": "What's for breakfast?",
+    "lunch": "What's for lunch?",
+    "dinner": "What are we cooking tonight?"
+  },
+  "common": {
+    "back": "Back",
+    "loading": "One moment, finding ideas for you"
+  },
+  "home": {
+    "search": "Search",
+    "about": "About"
+  },
+  "about": {
+    "title": "About",
+    "tagline": "We tell you what to do now, and only that.",
+    "creditTitle": "Credits",
+    "credit": "Illustrations: Twemoji by Twitter, Inc and other contributors, CC BY 4.0",
+    "language": "Language",
+    "allergenDisclaimer": "Allergen information is guidance only."
+  },
+  "language": { "he": "עברית", "en": "English" }
+}
