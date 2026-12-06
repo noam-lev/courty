@@ -19,6 +19,7 @@ Sizes are guesses: S = days, M = about a week, L = two weeks or more.
 | T01 | pnpm + TypeScript + vitest scaffold, CI | B | #4 |
 | T02 | Recipe/ingredient/card types (zod), Ports, timer helpers, language fallback, in-memory repository with sample data | B | #5 |
 | T03 | Split into `backend/` and `frontend/`, CODEOWNERS | B | #5 |
+| B01 | Meal suggestion logic: `suggestMeal(repo, cards, seenIds)` in `backend/core` | B | #TBD |
 
 ## Ready: frontend (shoham717)
 
@@ -28,7 +29,7 @@ Build against `@courty/core`: `createInMemoryRecipeRepository(sampleRecipes, sam
 |---|---|---|---|
 | F01 | Expo app in `frontend/app` with react-native-web; choose navigation and i18n library (both are proposals in SPEC §3, agree with noam in the PR) | S | Add it to the pnpm workspace (`frontend/*` is already included) |
 | F02 | `frontend/i18n`: he + en JSON, language by device with a saved preference, RTL via logical styles | M | CLAUDE.md rules 3 and 4; lint rule against hardcoded text and `left`/`right` |
-| F03 | Meal suggestion tab: three cards (easy, fast, elaborate), button for three new ones | M | Needs B01 for the real logic; build the screen with the three sample cards first |
+| F03 | Meal suggestion tab: three cards (easy, fast, elaborate), button for three new ones | M | Use `suggestMeal` from `@courty/core` (B01, done); keep `seenIds` and pass it back on "three new ones" |
 | F04 | Recipe screen: ingredients, step-by-step cooking mode, "what to put on the counter" opening card | M | Uses sample recipes |
 | F05 | Timers in a step, with a fixed active-timers bar. Timers store `endsAt` | M | Persist with the `Storage` Port once B03 exists |
 | F06 | Guest mode, structured so sign-in can be added later: all user data goes through a `UserRepository`-style interface, tabs such as "My favorites" read local data when the user is a guest | M | Interface PR first (see rule 4); guest favorites are local only |
@@ -38,7 +39,6 @@ Build against `@courty/core`: `createInMemoryRecipeRepository(sampleRecipes, sam
 
 | ID | Task | Size | Notes |
 |---|---|---|---|
-| B01 | Meal suggestion logic in `backend/core`: one recipe per card, three different recipes every time (no recipe appears twice in a set even if cards overlap), "three new ones" never repeats seen recipes until the pool runs out | S | Pure function over `RecipeRepository` plus a seen-set the app keeps |
 | B02 | Content seed in `backend/content`: ingredients, tags, allergens, glossary, then about 20 recipes | L | Waiting for noam's go |
 | B03 | Web adapters in `backend/adapters/web`: `Storage` (localStorage), `ScreenAwake` (Wake Lock API), `Notifier` (no-op) | S | See the notes in SPEC §5 |
 | B04 | `backend/tools/validate` and a CI step | M | Needs B02 for real data |

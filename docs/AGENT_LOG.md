@@ -15,6 +15,12 @@ Template:
 
 ---
 
+## 2026-12-06 · Meal suggestion logic (B01) · PR #TBD
+- **By:** noam-lev (Claude Code)
+- **What:** `suggestMeal(repo, cards, seenIds)` in `backend/core`: one recipe per card, always three different recipes in a set (even when cards overlap), and recipes already seen are skipped. When a card has nothing unseen left it shows a seen recipe and marks it `recycled`.
+- **Added/changed:** `backend/core/src/suggestion.ts`, `suggestion.test.ts`, export in `index.ts`, `docs/TASKS.md` (B01 done).
+- **Notes for the other side:** Use it for the "meal suggestion" tab (F03). Keep the returned `seenIds` in memory or in `Storage` and pass it back when the user taps "three new ones". `picks[i].recipe` is null when a card has no recipes at all, so show an empty state. No new dependencies, no Port changes.
+
 ## 2026-12-06 · Task board and V1 decisions · [PR #6](https://github.com/noam-lev/courty/pull/6)
 - **By:** noam-lev (Claude Code)
 - **What:** Added `docs/TASKS.md`, the list of V1 work per side with rules for agents (take only `Ready` tasks of your side). Recorded noam's decisions in SPEC §13/§14: internal import (manual or URL crawler), guest mode kept modular, meal suggestion tab with three different recipes and a "three new" button, search later.

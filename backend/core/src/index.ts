@@ -2,6 +2,7 @@
 export * from "./schema";
 export * from "./timer";
 export * from "./language";
+export * from "./suggestion";
 export type { RecipeRepository, Storage, ScreenAwake, Notifier } from "./ports";
 export { createInMemoryRecipeRepository } from "./testing/inMemoryRecipeRepository";
 export { sampleRecipes, sampleIngredients, sampleCards } from "./testing/fixtures";
