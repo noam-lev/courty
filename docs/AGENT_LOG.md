@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Ingredient plural names (B08) · PR #TBD
+## 2026-12-06 · Ingredient plural names (B08) · [PR #20](https://github.com/noam-lev/courty/pull/20)
 - **By:** noam-lev (Claude Code)
 - **What:** Ingredients counted in pieces now carry `plural: {he, en}` (lemon / lemons). New `ingredientNameFor(ingredient, value, lang)` in `backend/core/src/units.ts` returns the right form: up to 1 (including ¼ and ½) is singular, above 1 is plural; ingredients without `plural` (flour, oil) keep their name. Filled for the 17 ingredients used in pieces. A content test requires a plural in both languages for every ingredient used in pieces, and forbids plurals elsewhere.
 - **Added/changed:** `backend/core` (`schema.ts`, `units.ts`, tests), `backend/content/data/ingredients/*.yaml`, content test, `SPEC.md` (7.4, 13), `docs/TASKS.md`.

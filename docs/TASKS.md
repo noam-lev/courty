@@ -19,7 +19,7 @@ Sizes are guesses: S = days, M = about a week, L = two weeks or more.
 | T01 | pnpm + TypeScript + vitest scaffold, CI | B | #4 |
 | T02 | Recipe/ingredient/card types (zod), Ports, timer helpers, language fallback, in-memory repository with sample data | B | #5 |
 | B06 | Units and amount formatting: `displayAmount(amount, unit, ingredient, system)` in `backend/core` (fractions, kg/l, pinch, US cups/spoons via density) | B | #19 |
-| B08 | Ingredient plural names: `plural` in the ingredient record, `ingredientNameFor(ingredient, value, lang)` in core, CI check | B | this PR |
+| B08 | Ingredient plural names: `plural` in the ingredient record, `ingredientNameFor(ingredient, value, lang)` in core, CI check | B | #20 |
 | T03 | Split into `backend/` and `frontend/`, CODEOWNERS | B | #5 |
 | B03 | Web adapters in `backend/adapters/web`: `Storage` (localStorage), `ScreenAwake` (Wake Lock API), `Notifier` (no-op) | B | #9 |
 | B01 | Meal suggestion logic: `suggestMeal(repo, cards, seenIds)` in `backend/core` | B | #8 |
