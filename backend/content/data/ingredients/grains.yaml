@@ -1,20 +1,20 @@
 # Ingredient records (SPEC.md 6.2). Amounts in recipes use g, ml or piece.
 # density_g_per_ml is approximate, for converting weight and cups/spoons (SPEC 7.4). Values marked "guess" need checking.
-# tags: only the derived tags (vegan, vegetarian, gluten-free, and exactly one kosher-* tag).
+# tags: only the derived tags (vegan, vegetarian, gluten-free, and kosher, plus exactly one of dairy, meat, parve).
 # Bread, pasta and grains. Store-bought bread varies: tags and allergens here are a guess, check the package.
-- { id: spaghetti, names: { he: ספגטי, en: spaghetti }, category: grains, tags: [vegan, vegetarian, kosher-parve], allergens: [gluten] }
-- { id: penne, names: { he: פנה, en: penne }, category: grains, tags: [vegan, vegetarian, kosher-parve], allergens: [gluten],
+- { id: spaghetti, names: { he: ספגטי, en: spaghetti }, category: grains, tags: [vegan, vegetarian, kosher, parve], allergens: [gluten] }
+- { id: penne, names: { he: פנה, en: penne }, category: grains, tags: [vegan, vegetarian, kosher, parve], allergens: [gluten],
     substitutes: [{ ref: spaghetti, ratio: 1 }] }
-- { id: white-rice, names: { he: אורז לבן, en: white rice }, category: grains, density_g_per_ml: 0.85, tags: [vegan, vegetarian, gluten-free, kosher-parve] }
-- { id: cooked-rice, names: { he: אורז מבושל, en: cooked rice }, category: grains, density_g_per_ml: 0.7, tags: [vegan, vegetarian, gluten-free, kosher-parve] } # density: guess
+- { id: white-rice, names: { he: אורז לבן, en: white rice }, category: grains, density_g_per_ml: 0.85, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: cooked-rice, names: { he: אורז מבושל, en: cooked rice }, category: grains, density_g_per_ml: 0.7, tags: [vegan, vegetarian, gluten-free, kosher, parve] } # density: guess
 - { id: couscous, names: { he: קוסקוס, en: couscous }, category: grains, density_g_per_ml: 0.7,
-    tags: [vegan, vegetarian, kosher-parve], allergens: [gluten] } # instant couscous; density: guess
-- { id: red-lentils, names: { he: עדשים כתומות, en: red lentils }, category: legumes, density_g_per_ml: 0.85, tags: [vegan, vegetarian, gluten-free, kosher-parve] }
-- { id: brown-lentils, names: { he: עדשים חומות, en: brown lentils }, category: legumes, density_g_per_ml: 0.8, tags: [vegan, vegetarian, gluten-free, kosher-parve] }
+    tags: [vegan, vegetarian, kosher, parve], allergens: [gluten] } # instant couscous; density: guess
+- { id: red-lentils, names: { he: עדשים כתומות, en: red lentils }, category: legumes, density_g_per_ml: 0.85, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: brown-lentils, names: { he: עדשים חומות, en: brown lentils }, category: legumes, density_g_per_ml: 0.8, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
 - { id: bread-slice, names: { he: פרוסת לחם, en: slice of bread }, category: bread,
-    tags: [vegan, vegetarian, kosher-parve], allergens: [gluten] } # guess: some breads have milk, eggs or sesame
-- { id: pita, names: { he: פיתה, en: pita }, category: bread, tags: [vegan, vegetarian, kosher-parve], allergens: [gluten] } # guess
+    tags: [vegan, vegetarian, kosher, parve], allergens: [gluten] } # guess: some breads have milk, eggs or sesame
+- { id: pita, names: { he: פיתה, en: pita }, category: bread, tags: [vegan, vegetarian, kosher, parve], allergens: [gluten] } # guess
 - { id: breadcrumbs, names: { he: פירורי לחם, en: breadcrumbs }, category: bread, density_g_per_ml: 0.45,
-    tags: [vegan, vegetarian, kosher-parve], allergens: [gluten] } # guess
+    tags: [vegan, vegetarian, kosher, parve], allergens: [gluten] } # guess
 - { id: granola, names: { he: גרנולה, en: granola }, category: cereals, density_g_per_ml: 0.4,
-    tags: [vegan, vegetarian, kosher-parve], allergens: [gluten, tree-nuts] } # guess: varies a lot by brand
+    tags: [vegan, vegetarian, kosher, parve], allergens: [gluten, tree-nuts] } # guess: varies a lot by brand

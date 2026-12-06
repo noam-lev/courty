@@ -9,7 +9,7 @@ import {
 } from "@courty/core";
 import recipeFiles from "../dist/recipeFiles.json";
 import { allergens, equipment, glossary, ingredients, recipes, tags } from "./index";
-import { deriveFromIngredients, KOSHER_TAGS } from "./derive";
+import { deriveFromIngredients, MEAT_DAIRY_TAGS } from "./derive";
 import recipesJson from "../dist/recipes.json";
 import ingredientsJson from "../dist/ingredients.json";
 
@@ -77,14 +77,15 @@ describe("dictionaries", () => {
     const problems = ingredients.flatMap((i) => {
       const has = (t: string) => i.tags.includes(t);
       const out: string[] = [];
-      if (KOSHER_TAGS.filter(has).length !== 1) out.push(`${i.id}: needs exactly one kosher tag`);
+      if (MEAT_DAIRY_TAGS.filter(has).length !== 1) out.push(`${i.id}: needs exactly one of meat, dairy, parve`);
       if (has("vegan") && !has("vegetarian")) out.push(`${i.id}: vegan but not vegetarian`);
       if (has("gluten-free") && i.allergens.includes("gluten")) out.push(`${i.id}: gluten-free with gluten`);
-      if (i.allergens.includes("milk") && !has("kosher-dairy")) out.push(`${i.id}: milk but not kosher-dairy`);
+      if (!has("kosher")) out.push(`${i.id}: missing kosher tag`);
+      if (i.allergens.includes("milk") && !has("dairy")) out.push(`${i.id}: milk but not dairy`);
       if (has("vegan") && i.allergens.some((a) => ["milk", "eggs", "fish", "shellfish", "molluscs"].includes(a))) {
         out.push(`${i.id}: vegan with an animal allergen`);
       }
-      if (i.category === "meat" && (!has("kosher-meat") || has("vegetarian"))) out.push(`${i.id}: meat tags`);
+      if (i.category === "meat" && (!has("meat") || has("vegetarian"))) out.push(`${i.id}: meat tags`);
       if (i.category === "fish" && (has("vegetarian") || !i.allergens.includes("fish"))) out.push(`${i.id}: fish tags`);
       return out;
     });

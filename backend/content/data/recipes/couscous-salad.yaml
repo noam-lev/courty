@@ -12,7 +12,7 @@ times:
   cook_min: 5
   total_min: 20
 effort: medium
-tags: [vegan, vegetarian, kosher-parve]
+tags: [vegan, vegetarian, kosher, parve]
 allergens: [gluten]
 servings: 3
 ingredients:

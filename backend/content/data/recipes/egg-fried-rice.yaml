@@ -12,7 +12,7 @@ times:
   cook_min: 9
   total_min: 14
 effort: quick
-tags: [vegetarian, kosher-parve]
+tags: [vegetarian, kosher, parve]
 allergens: [eggs, soy, gluten]
 servings: 2
 ingredients:

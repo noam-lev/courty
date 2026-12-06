@@ -12,7 +12,7 @@ times:
   cook_min: 35
   total_min: 50
 effort: elaborate
-tags: [vegetarian, kosher-dairy]
+tags: [vegetarian, kosher, dairy]
 allergens: [gluten, milk]
 servings: 4
 ingredients:

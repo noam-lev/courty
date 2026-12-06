@@ -12,7 +12,7 @@ times:
   cook_min: 3
   total_min: 10
 effort: quick
-tags: [vegan, vegetarian, kosher-parve]
+tags: [vegan, vegetarian, kosher, parve]
 allergens: [sesame, gluten]
 servings: 2
 ingredients:

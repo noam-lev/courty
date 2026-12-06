@@ -1,6 +1,6 @@
 # Ingredient records (SPEC.md 6.2). Amounts in recipes use g, ml or piece.
 # density_g_per_ml is approximate, for converting weight and cups/spoons (SPEC 7.4). Values marked "guess" need checking.
-# tags: only the derived tags (vegan, vegetarian, gluten-free, and exactly one kosher-* tag).
-- { id: lemon, names: { he: לימון, en: lemon }, category: fruit, tags: [vegan, vegetarian, gluten-free, kosher-parve] }
-- { id: avocado, names: { he: אבוקדו, en: avocado }, category: fruit, tags: [vegan, vegetarian, gluten-free, kosher-parve] }
-- { id: banana, names: { he: בננה, en: banana }, category: fruit, tags: [vegan, vegetarian, gluten-free, kosher-parve] }
+# tags: only the derived tags (vegan, vegetarian, gluten-free, and kosher, plus exactly one of dairy, meat, parve).
+- { id: lemon, names: { he: לימון, en: lemon }, category: fruit, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: avocado, names: { he: אבוקדו, en: avocado }, category: fruit, tags: [vegan, vegetarian, gluten-free, kosher, parve] }
+- { id: banana, names: { he: בננה, en: banana }, category: fruit, tags: [vegan, vegetarian, gluten-free, kosher, parve] }

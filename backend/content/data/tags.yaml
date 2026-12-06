@@ -13,18 +13,23 @@
   kind: diet
   derived: true
   names: { he: ללא גלוטן, en: Gluten-free }
-- id: kosher-dairy
+# Kosher is its own filter. Meat / dairy / parve is a separate group (kind: meat-dairy), also its own filter.
+- id: kosher
   kind: kosher
   derived: true
-  names: { he: כשר חלבי, en: Kosher dairy }
-- id: kosher-meat
-  kind: kosher
+  names: { he: כשר, en: Kosher }
+- id: dairy
+  kind: meat-dairy
   derived: true
-  names: { he: כשר בשרי, en: Kosher meat }
-- id: kosher-parve
-  kind: kosher
+  names: { he: חלבי, en: Dairy }
+- id: meat
+  kind: meat-dairy
   derived: true
-  names: { he: כשר פרווה, en: Kosher parve }
+  names: { he: בשרי, en: Meat }
+- id: parve
+  kind: meat-dairy
+  derived: true
+  names: { he: פרווה, en: Parve }
 - id: high-protein
   kind: nutrition
   derived: false

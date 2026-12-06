@@ -7,7 +7,7 @@ const IdSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "kebab-case id");
 
 export const TagSchema = z.object({
   id: IdSchema,
-  kind: z.enum(["diet", "kosher", "nutrition", "style"]),
+  kind: z.enum(["diet", "kosher", "meat-dairy", "nutrition", "style"]),
   /** True when the tag is computed from the ingredients (SPEC.md 6.1); false when it is set by hand. */
   derived: z.boolean(),
   names: LocalizedTextSchema,

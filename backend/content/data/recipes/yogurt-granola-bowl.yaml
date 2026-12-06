@@ -12,7 +12,7 @@ times:
   cook_min: 0
   total_min: 5
 effort: quick
-tags: [vegetarian, kosher-dairy, no-cook]
+tags: [vegetarian, kosher, dairy, no-cook]
 allergens: [milk, gluten, tree-nuts]
 servings: 1
 ingredients:

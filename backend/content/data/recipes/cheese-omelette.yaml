@@ -12,7 +12,7 @@ times:
   cook_min: 5
   total_min: 8
 effort: quick
-tags: [vegetarian, gluten-free, kosher-dairy, high-protein]
+tags: [vegetarian, gluten-free, kosher, dairy, high-protein]
 allergens: [eggs, milk]
 servings: 1
 ingredients:

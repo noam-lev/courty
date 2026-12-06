@@ -12,7 +12,7 @@ times:
   cook_min: 0
   total_min: 10
 effort: quick
-tags: [kosher-parve, high-protein, no-cook]
+tags: [kosher, parve, high-protein, no-cook]
 allergens: [fish, eggs, mustard, gluten]
 servings: 2
 ingredients:
