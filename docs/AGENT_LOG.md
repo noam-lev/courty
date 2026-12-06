@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Monorepo scaffold (pnpm, TypeScript, vitest) · PR #TBD
+## 2026-12-06 · Monorepo scaffold (pnpm, TypeScript, vitest) · [PR #4](https://github.com/noam-lev/courty/pull/4)
 - **By:** noam-lev (Claude Code)
 - **What:** Backend plan stage 0. pnpm workspaces, shared strict tsconfig, vitest, root `lint`/`test` scripts, and an empty `@courty/core` package so CI runs for real.
 - **Added/changed:** `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc`, `packages/core/*`, `CLAUDE.md` (layout and tooling), `SPEC.md` §13.
