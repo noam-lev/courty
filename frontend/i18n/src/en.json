@@ -1,5 +1,7 @@
 {
-  "app": { "name": "Courty" },
+  "app": {
+    "name": "Courty"
+  },
   "greeting": {
     "breakfast": "Good morning",
     "lunch": "Good afternoon",
@@ -16,7 +18,19 @@
   },
   "home": {
     "search": "Search",
-    "about": "About"
+    "about": "About",
+    "letsCook": "Let's cook",
+    "threeNew": "Give me three other options",
+    "searchPlaceholder": "Search a recipe, ingredient or cuisine",
+    "searchOpen": "Open search",
+    "searchClose": "Close search",
+    "next": "Next",
+    "previous": "Previous",
+    "minutes": "{{count}} min",
+    "ingredients_one": "1 ingredient",
+    "ingredients_other": "{{count}} ingredients",
+    "noRecipe": "No recipe like this for this meal yet. Try one of the others.",
+    "position": "Suggestion {{current}} of {{total}}"
   },
   "about": {
     "title": "About",
@@ -26,5 +40,16 @@
     "language": "Language",
     "allergenDisclaimer": "Allergen information is guidance only."
   },
-  "language": { "he": "עברית", "en": "English" }
+  "language": {
+    "he": "עברית",
+    "en": "English"
+  },
+  "card": {
+    "easy": "Easy",
+    "fast": "Fast",
+    "elaborate": "Elaborate"
+  },
+  "recipe": {
+    "comingSoon": "Cooking mode is coming."
+  }
 }

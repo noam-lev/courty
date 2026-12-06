@@ -1,5 +1,7 @@
 {
-  "app": { "name": "קורטי" },
+  "app": {
+    "name": "קורטי"
+  },
   "greeting": {
     "breakfast": "בוקר טוב",
     "lunch": "צהריים טובים",
@@ -16,7 +18,20 @@
   },
   "home": {
     "search": "חיפוש",
-    "about": "אודות"
+    "about": "אודות",
+    "letsCook": "בואו נבשל",
+    "threeNew": "תנו לי שלוש אופציות אחרות",
+    "searchPlaceholder": "חפשו מתכון, רכיב או מטבח",
+    "searchOpen": "פתיחת חיפוש",
+    "searchClose": "סגירת חיפוש",
+    "next": "הבא",
+    "previous": "הקודם",
+    "minutes": "{{count}} דק׳",
+    "ingredients_one": "מרכיב אחד",
+    "ingredients_two": "שני מרכיבים",
+    "ingredients_other": "{{count}} מרכיבים",
+    "noRecipe": "עוד אין מתכון כזה לארוחה הזאת. נסו אחד מהאחרים.",
+    "position": "הצעה {{current}} מתוך {{total}}"
   },
   "about": {
     "title": "אודות",
@@ -26,5 +41,16 @@
     "language": "שפה",
     "allergenDisclaimer": "מידע על אלרגנים הוא להכוונה בלבד."
   },
-  "language": { "he": "עברית", "en": "English" }
+  "language": {
+    "he": "עברית",
+    "en": "English"
+  },
+  "card": {
+    "easy": "קל להכנה",
+    "fast": "מהיר",
+    "elaborate": "מושקע"
+  },
+  "recipe": {
+    "comingSoon": "מצב הבישול בדרך."
+  }
 }
