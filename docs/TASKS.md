@@ -23,6 +23,7 @@ Sizes are guesses: S = days, M = about a week, L = two weeks or more.
 | B01 | Meal suggestion logic: `suggestMeal(repo, cards, seenIds)` in `backend/core` | B | #8 |
 | F08 | Design language and UI tokens: `frontend/ui-tokens` (`DESIGN.md`, colors light/dark, fonts, radius, spacing, card deck) | F | #7 |
 | B07 | Backend items asked for by the frontend agent in PR #7: optional step `title`, `twemoji:` image convention, meal tags (`breakfast`/`lunch`/`dinner`), design decisions in SPEC | B | #11 |
+| F01 | Expo app in `frontend/app` (react-native-web, Expo Router), light/dark theme from tokens, fonts, home placeholder with greeting by time of day, About screen with Twemoji credit, Pages base path `/courty` | F | #13 |
 | B02 | Content seed in `backend/content`: ingredients, tags, allergens, equipment, glossary, 21 recipes | B | #10 |
 
 ## Ready: frontend (shoham717)
@@ -31,8 +32,7 @@ Build against `@courty/core`: `createInMemoryRecipeRepository(sampleRecipes, sam
 
 | ID | Task | Size | Notes |
 |---|---|---|---|
-| F01 | Expo app in `frontend/app` with react-native-web; choose navigation and i18n library (both are proposals in SPEC §3, agree with noam in the PR) | S | Add it to the pnpm workspace (`frontend/*` is already included) |
-| F02 | `frontend/i18n`: he + en JSON, language by device with a saved preference, RTL via logical styles | M | CLAUDE.md rules 3 and 4; lint rule against hardcoded text and `left`/`right` |
+| F02 | `frontend/i18n`: he + en JSON, language by device with a saved preference, RTL via logical styles | M | CLAUDE.md rules 3 and 4; lint rule against hardcoded text and `left`/`right`. **Started in #13** (package, language switch on About, `check-rules` lint); strings grow with each screen |
 | F03 | Meal suggestion tab: three cards (easy, fast, elaborate), button for three new ones | M | Use `suggestMeal` from `@courty/core` (B01, done); keep `seenIds` and pass it back on "three new ones" |
 | F04 | Recipe screen: ingredients, step-by-step cooking mode, "what to put on the counter" opening card | M | Uses sample recipes |
 | F05 | Timers in a step, with a fixed active-timers bar. Timers store `endsAt` | M | Persist with the `Storage` Port once B03 exists |
