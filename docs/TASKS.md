@@ -20,7 +20,7 @@ Sizes are guesses: S = days, M = about a week, L = two weeks or more.
 | T02 | Recipe/ingredient/card types (zod), Ports, timer helpers, language fallback, in-memory repository with sample data | B | #5 |
 | T03 | Split into `backend/` and `frontend/`, CODEOWNERS | B | #5 |
 | B01 | Meal suggestion logic: `suggestMeal(repo, cards, seenIds)` in `backend/core` | B | #8 |
-| B02 | Content seed in `backend/content`: ingredients, tags, allergens, equipment, glossary, 21 recipes | B | #PR |
+| B02 | Content seed in `backend/content`: ingredients, tags, allergens, equipment, glossary, 21 recipes | B | #10 |
 
 ## Ready: frontend (shoham717)
 

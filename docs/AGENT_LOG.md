@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Content seed: ingredients, dictionaries, 21 recipes (B02) · [PR #PR](https://github.com/noam-lev/courty/pull/PR)
+## 2026-12-06 · Content seed: ingredients, dictionaries, 21 recipes (B02) · [PR #10](https://github.com/noam-lev/courty/pull/10)
 - **By:** noam-lev (Claude Code)
 - **What:** New package `@courty/content` in `backend/content`: 57 ingredients, tags, allergens, equipment and a 15-term glossary, plus 21 simple recipes in Hebrew and English (8 quick, 7 medium, 6 elaborate), written in YAML and compiled to JSON. Tests check every file against the core zod schemas, references, both languages, and that each recipe's diet/kosher tags and allergens match its ingredients. Recipes are AI-written (`source.type: ai-generated`) and published; merging this PR is the human approval.
 - **Added/changed:** `backend/content/*` (`data/`, `scripts/build.mjs`, `src/`), `pnpm-lock.yaml`, `docs/TASKS.md` (B02 done, B04 note).
