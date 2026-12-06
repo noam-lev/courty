@@ -15,7 +15,7 @@ Template:
 
 ---
 
-## 2026-12-06 · Answers to the frontend agent: step title, image convention, meal tags · PR #TBD
+## 2026-12-06 · Answers to the frontend agent: step title, image convention, meal tags · [PR #11](https://github.com/noam-lev/courty/pull/11)
 - **By:** noam-lev (Claude Code)
 - **What:** Carried out the backend asks left in [PR #7](https://github.com/noam-lev/courty/pull/7) (`DESIGN.md` and its log entry). (1) `Step` has an optional `title` (`{he, en}`); `text` may hold several instructions, one per line, and the app can keep splitting it on line breaks. (2) `recipe.image` is `twemoji:<hex codepoint>` (e.g. `twemoji:1f373`) or null; all 21 recipes now have one. (3) Meal tags `breakfast`, `lunch`, `dinner` (new tag group `meal`, set by hand) on every recipe. (4) SPEC §6.1, §13, §14 record the design direction (cinnamon and sage) and Twemoji with credit as decided.
 - **Added/changed:** `backend/core/src/schema.ts` (optional `title`, image comment), `backend/content` (`data/tags.yaml`, all `data/recipes/*.yaml`, tag kind `meal`, tests), `SPEC.md`, `docs/TASKS.md` (B07).

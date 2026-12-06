@@ -21,7 +21,7 @@ Sizes are guesses: S = days, M = about a week, L = two weeks or more.
 | T03 | Split into `backend/` and `frontend/`, CODEOWNERS | B | #5 |
 | B03 | Web adapters in `backend/adapters/web`: `Storage` (localStorage), `ScreenAwake` (Wake Lock API), `Notifier` (no-op) | B | #9 |
 | B01 | Meal suggestion logic: `suggestMeal(repo, cards, seenIds)` in `backend/core` | B | #8 |
-| B07 | Backend items asked for by the frontend agent in PR #7: optional step `title`, `twemoji:` image convention, meal tags (`breakfast`/`lunch`/`dinner`), design decisions in SPEC | B | #TBD |
+| B07 | Backend items asked for by the frontend agent in PR #7: optional step `title`, `twemoji:` image convention, meal tags (`breakfast`/`lunch`/`dinner`), design decisions in SPEC | B | #11 |
 | B02 | Content seed in `backend/content`: ingredients, tags, allergens, equipment, glossary, 21 recipes | B | #10 |
 
 ## Ready: frontend (shoham717)
