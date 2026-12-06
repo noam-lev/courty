@@ -13,7 +13,7 @@ import { ThemeProvider, useTheme } from "../src/theme";
 function Shell() {
   const { c, scheme } = useTheme();
   return (
-    <View style={{ flex: 1, backgroundColor: c.background }}>
+    <View style={{ flex: 1, backgroundColor: c.background, overflow: "hidden" }}>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.background } }} />
     </View>

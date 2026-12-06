@@ -49,7 +49,30 @@
     "fast": "Fast",
     "elaborate": "Elaborate"
   },
-  "recipe": {
-    "comingSoon": "Cooking mode is coming."
+  "cook": {
+    "stepOf": "Step {{current}} of {{total}}",
+    "remaining_one": "1 step left",
+    "remaining_other": "{{count}} steps left",
+    "lastStep": "This is the last step",
+    "counterTitle": "What to put on the counter",
+    "counterHint": "Get everything ready first, then it flows.",
+    "ingredients": "Ingredients",
+    "equipment": "Equipment",
+    "servings_one": "Serves 1",
+    "servings_other": "Serves {{count}}",
+    "start": "Let's start",
+    "next": "Next step",
+    "previous": "Back",
+    "done": "Done, enjoy",
+    "startTimer": "Start timer: {{time}}",
+    "cancelTimer": "Cancel timer",
+    "timerDone": "Timer is done",
+    "dismissTimer": "Dismiss",
+    "timerStep": "Step {{step}}",
+    "notFound": "We couldn't find this recipe.",
+    "unit": {
+      "g": "g",
+      "ml": "ml"
+    }
   }
 }

@@ -50,7 +50,32 @@
     "fast": "מהיר",
     "elaborate": "מושקע"
   },
-  "recipe": {
-    "comingSoon": "מצב הבישול בדרך."
+  "cook": {
+    "stepOf": "שלב {{current}} מתוך {{total}}",
+    "remaining_one": "נשאר עוד שלב אחד",
+    "remaining_two": "נשארו עוד שני שלבים",
+    "remaining_other": "נשארו עוד {{count}} שלבים",
+    "lastStep": "זה השלב האחרון",
+    "counterTitle": "מה מניחים על השיש",
+    "counterHint": "מכינים הכול לפני שמתחילים, ואז זה זורם.",
+    "ingredients": "מרכיבים",
+    "equipment": "כלים",
+    "servings_one": "למנה אחת",
+    "servings_two": "לשתי מנות",
+    "servings_other": "ל-{{count}} מנות",
+    "start": "מתחילים",
+    "next": "השלב הבא",
+    "previous": "הקודם",
+    "done": "סיימנו, בתיאבון",
+    "startTimer": "הפעלת טיימר: {{time}}",
+    "cancelTimer": "ביטול הטיימר",
+    "timerDone": "הטיימר נגמר",
+    "dismissTimer": "סגירה",
+    "timerStep": "שלב {{step}}",
+    "notFound": "לא מצאנו את המתכון הזה.",
+    "unit": {
+      "g": "גרם",
+      "ml": "מ״ל"
+    }
   }
 }
